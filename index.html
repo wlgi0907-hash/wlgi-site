@@ -385,7 +385,6 @@ function NP_card(list, OEPO, opt) {
     + '<div class="np-title">' + esc(p.title) + '<\/div>' + tide
     + '<div class="np-meta">' + esc(p.place) + '<\/div>'
     + (p.desc ? '<p class="np-desc">' + esc(p.desc) + '<\/p>' : '')
-    + '<div class="np-seat"><div class="np-bar"><i style="width:' + pct.toFixed(0) + '%"><\/i><\/div><span>' + (full ? '<b>마감<\/b> · 대기는 문의 전화로' : '남은 자리 <b>' + p.left + '<\/b> / ' + p.cap + '명') + (opt.asOf ? ' <small>(' + esc(opt.asOf) + ' 기준)<\/small>' : '') + '<\/span><\/div>'
     + '<div class="np-btns"><a class="btn car" href="' + href + '"' + tgt + '>' + (full ? '일정 보기' : '회원으로 신청') + '<\/a><a class="btn np-glass" href="' + href + '"' + tgt + '>모든 일정<\/a><\/div>'
     + '<\/div>';
 }
@@ -434,7 +433,7 @@ function WB_banner(list, OEPO, opt) {
       apply: ' 신청하기', h: '물이 차오르면,<br>새가 가까이 옵니다',
       s: '참가비 ' + esc(p.fee || '무료') + ' · 정원 ' + p.cap + '명 · 망원경 제공' + (p.member ? ' · 회원 전용' : ''),
       en: 'Winter Bird Walk · Ganghwa Tidal Flat', cta: full ? '마감 · 일정 보기' : '신청하기 →',
-      d: '날짜', w: '위치', wv: '강화도 남단 갯벌', t: '시간', x: '외포리 물때 · 남은 자리', notide: '물때는 신청 페이지에서',
+      d: '날짜', w: '위치', wv: '강화도 남단 갯벌', t: '시간', x: '외포리 물때', notide: '물때는 신청 페이지에서',
       seat: full ? '마감' : '남은 자리 <b>' + p.left + '<\/b> / ' + p.cap + '명', asof: opt.asOf ? ' <small>(' + esc(opt.asOf) + ' 기준)<\/small>' : ''
     };
   return '<a class="wb" href="' + href + '"' + tgt + ' aria-label="' + esc(mdy + ' ' + title) + T.apply + '">'
@@ -451,7 +450,7 @@ function WB_banner(list, OEPO, opt) {
     + '<div><span>' + T.d + '<\/span><b class="wb-date">' + esc(mdy) + '<\/b><\/div>'
     + '<div><span>' + T.w + '<\/span><em>' + T.wv + '<\/em><\/div>'
     + '<div><span>' + T.t + '<\/span><em class="wb-num">' + esc(p.start) + '–' + esc(p.end) + '<\/em><\/div>'
-    + '<div><span>' + T.x + '<\/span><em class="wb-sm">' + (tide || T.notide) + '<br>' + T.seat + T.asof + '<\/em><\/div>'
+    + '<div><span>' + T.x + '<\/span><em class="wb-sm">' + (tide || T.notide) + '<\/em><\/div>'
     + '<\/div><\/a>';
 }
 
