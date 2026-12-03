@@ -804,6 +804,9 @@ Promise.all([
    - 아래 하루 물때 곡선(.ycurve)을 캔버스로 바꿔
    간조~만조 사이 수위가 실시간으로 차오르고 빠지는 모습으로 보여 준다. */
 (function tideFill(){
+  let GEN = 0;
+  function install(){
+  const myGen = ++GEN;
   const card = document.querySelector('.dcard.yg.tide') ||
                (document.querySelector('.ycurve') || {}).closest?.('.dcard');
   if(!card) return;
@@ -949,5 +952,14 @@ Promise.all([
   fit();
   let rt;
   window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{fit();}, 180); });
-  (function loop(ts){ draw(ts||0); requestAnimationFrame(loop); })();
+  (function loop(ts){ if(myGen!==GEN) return; draw(ts||0); requestAnimationFrame(loop); })();
+  }
+  install();
+  // 홈페이지가 물때 카드를 다시 그리면(innerHTML) 물 캔버스가 사라지므로 주기적으로 확인해 다시 붙인다
+  setInterval(()=>{
+    const c = document.querySelector('.dcard.yg.tide');
+    if(!c) return;
+    if(!c.querySelector('.fm-tidefill')){ if(c.querySelector('.ycurve')) install(); return; }
+    const y = c.querySelector('.ywater'); if(y && y.style.display!=='none') y.style.display='none';
+  }, 1200);
 })();
