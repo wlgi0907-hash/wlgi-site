@@ -577,6 +577,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <section id="dash" class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
 <div id="dashTide" style="margin-bottom:28px"></div>
+<section id="flowmap"></section>
 <div class="dshead"><div><span class="eyebrow"><span class="ldot"></span> LIVE · 지금 강화 · <b id="yclock"></b></span><h2 style="margin:0">지금 탐조 상황판</h2></div>
 <a class="btn" href="https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now" target="_blank" rel="noopener">전체 화면 탐조 모드</a></div>
 <div id="dashTop"><p class="small">불러오는 중…</p></div>
@@ -842,7 +843,6 @@ draw();loadFeed();setInterval(draw,60000);setInterval(loadFeed,20*60000);
 <script>(function(){function t(){var d=new Date(Date.now()+9*3600e3),e=document.getElementById("yclock");if(e)e.textContent=d.toISOString().slice(11,19);}t();setInterval(t,1000);})();</script>
 
 
-<section id="flowmap"></section>
 <script src="mapdata/map.js" defer></script>
 <section id="season" class="yglass"><div class="wrap">
 <h2>물때로 보는 강화 철새 달력</h2><p class="lead">저어새·두루미·도요물떼새를 중심으로 외포리 물때 기준 탐조 시간표, 월별 관찰 시기, 관찰 장소를 볼 수 있습니다. 인천·강화 연안은 조수 간만의 차가 커서 사리 때 8~9m에 이릅니다. 같은 날이라도 물때에 따라 새가 보이는 거리와 장소가 크게 달라집니다.</p>
