@@ -1,0 +1,92 @@
+/* WLGI 바람·해류 지도 — 홈페이지에 끼워 넣는 구역 전용 (#flowmap 안으로만 적용) */
+#flowmap{
+  --fm-teal:#1DB9B0; --fm-yellow:#F4EA17; --fm-orange:#F3AB1E;
+  --fm-cream:#FCF4B6; --fm-ink:#F3F1EE; --fm-dim:#A9B4C0;
+  --fm-stroke:rgba(255,255,255,.14);
+  padding:34px 0 40px;
+  background:linear-gradient(180deg,#16202c 0%,#121922 55%,#0e141c 100%);
+  color:var(--fm-ink);
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  word-break:keep-all; line-height:1.55;
+}
+#flowmap *{box-sizing:border-box}
+#flowmap .fm-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+#flowmap .fm-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 14px}
+#flowmap .fm-head h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-.2px;color:var(--fm-ink)}
+#flowmap .fm-head .fm-sub{font-size:12.5px;color:var(--fm-dim)}
+
+#flowmap .fm-card{
+  background:rgba(255,255,255,.07); border:1px solid var(--fm-stroke); border-radius:18px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(0,0,0,.28); padding:0; overflow:hidden; position:relative;
+}
+#flowmap .fm-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+  justify-content:space-between;padding:14px 18px 10px}
+#flowmap .fm-ttl{font-size:13.5px;font-weight:700}
+#flowmap .fm-ttl span{font-weight:400;color:var(--fm-dim);font-size:12px;margin-left:6px}
+#flowmap .fm-segs{display:flex;flex-wrap:wrap;gap:8px}
+#flowmap .fm-seg{display:inline-flex;background:rgba(0,0,0,.3);border:1px solid var(--fm-stroke);
+  border-radius:999px;padding:3px;gap:2px}
+#flowmap .fm-seg button{appearance:none;border:0;background:transparent;color:var(--fm-dim);
+  font-family:inherit;font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;
+  cursor:pointer;transition:.18s;white-space:nowrap;line-height:1.4}
+#flowmap .fm-seg button[aria-pressed="true"]{background:rgba(255,255,255,.13);
+  color:var(--fm-ink);font-weight:700}
+#flowmap .fm-seg button:hover:not(:disabled){color:var(--fm-ink)}
+
+#flowmap .stage{position:relative;width:100%;aspect-ratio:16/10;background:#0b1c2c}
+@media(max-width:640px){#flowmap .stage{aspect-ratio:1/1}}
+#flowmap .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#flowmap #fm-cvOver{pointer-events:none}
+#flowmap .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;color:var(--fm-dim);z-index:4}
+#flowmap .curnote{position:absolute;left:14px;bottom:14px;z-index:3;display:none;
+  background:rgba(10,18,27,.5);border:1px solid var(--fm-stroke);border-radius:10px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:6px 10px;font-size:10.5px;color:var(--fm-dim);max-width:230px;line-height:1.5}
+#flowmap .curnote b{color:#27CF8A;font-weight:700}
+
+#flowmap .readout{position:absolute;left:14px;top:12px;z-index:3;
+  background:rgba(10,18,27,.55);border:1px solid var(--fm-stroke);border-radius:14px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 13px;min-width:156px}
+#flowmap .readout .lab{font-size:10.5px;color:var(--fm-dim);letter-spacing:.3px}
+#flowmap .readout .val{font-size:22px;font-weight:300;letter-spacing:-.5px;line-height:1.2}
+#flowmap .readout .val b{font-weight:600;font-size:22px}
+#flowmap .readout .val em{font-style:normal;font-size:12px;color:var(--fm-dim);margin-left:3px}
+#flowmap .readout .row+.row{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+#flowmap .arrowchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--fm-ink)}
+#flowmap .arrowchip svg{width:15px;height:15px}
+
+#flowmap .legend{position:absolute;right:14px;bottom:14px;z-index:3;
+  background:rgba(10,18,27,.5);border:1px solid var(--fm-stroke);border-radius:12px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:9px 11px}
+#flowmap .legend .lab{font-size:10px;color:var(--fm-dim);margin-bottom:5px}
+#flowmap .bar{width:132px;height:7px;border-radius:4px;margin-bottom:4px}
+#flowmap .bar.wind{background:linear-gradient(90deg,#1a2a6b,#1d4fa0,#2583b4,#2fb49a,#44d47a,#7ee85c,#c6f25a,#f6f7a0)}
+#flowmap .bar.cur{background:linear-gradient(90deg,#06221d,#0a4c3b,#0e7e5f,#13ac77,#2ad28d,#78f2b8)}
+#flowmap .ticks{display:flex;justify-content:space-between;font-size:9.5px;color:var(--fm-dim)}
+
+#flowmap .timebar{display:flex;align-items:center;gap:12px;padding:10px 18px 8px}
+#flowmap .timebar input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:4px;
+  border-radius:3px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--fm-teal) 0%,var(--fm-teal) var(--p,0%),
+             rgba(255,255,255,.14) var(--p,0%))}
+#flowmap .timebar input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--fm-teal);cursor:pointer}
+#flowmap .timebar input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:#fff;border:2px solid var(--fm-teal);cursor:pointer}
+#flowmap .timelab{font-size:12.5px;font-weight:600;min-width:84px;text-align:right;color:var(--fm-ink)}
+#flowmap .nowbtn{appearance:none;border:1px solid var(--fm-stroke);background:rgba(255,255,255,.07);
+  color:var(--fm-dim);font-family:inherit;font-size:11.5px;font-weight:600;padding:5px 11px;
+  border-radius:999px;cursor:pointer}
+#flowmap .nowbtn:hover{color:var(--fm-ink)}
+#flowmap .srcline{padding:2px 18px 14px;font-size:10.5px;color:#7f8b98;line-height:1.6}
+#flowmap .srcline a{color:#9fb0bf;text-decoration:none;border-bottom:1px solid rgba(159,176,191,.3)}
+#flowmap .fm-note{margin-top:12px;padding:12px 16px;font-size:12px;color:var(--fm-dim);line-height:1.7;
+  background:rgba(255,255,255,.05);border:1px solid var(--fm-stroke);border-radius:16px}
+#flowmap .fm-note b{color:var(--fm-cream);font-weight:600}
+
+/* 물때 카드 안에 들어가는 차오르는 물 그림 (카드가 #flowmap 바깥이라 범위를 따로 둠) */
+.fm-tidefill{width:100%;margin-top:6px;border-radius:12px;overflow:hidden;
+  background:rgba(4,20,28,.35);line-height:0}
+.fm-tidefill canvas{display:block;width:100%}
