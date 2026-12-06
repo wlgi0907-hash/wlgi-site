@@ -286,7 +286,7 @@ var t=document.getElementById('mtab'),b=document.getElementById('mbox');if(t&&b)
 <section class="live"><div class="wrap"><div class="wbbox" id="wbBox"></div><div class="np-grid" id="npGrid"><div>
 <h2>물때 맞춰 강화 탐조</h2>
 <p class="lead">물때에 맞춘 탐조 프로그램을 신청하고, 날짜별 물때를 확인할 수 있습니다. 회원으로 가입하면 이름·번호를 적지 않고 바로 신청하고, 회원 전용 일정도 신청할 수 있습니다. 가입비는 없습니다.</p>
-<div class="btns"><a class="btn vir" href="/member/">회원 로그인 · 가입</a><a class="btn car" href="/program/">탐조 프로그램 신청</a></div></div><div id="nextProg"></div></div></div></section>
+<div class="btns"><a class="btn vir" href="/member/">회원 로그인 · 가입</a><a class="btn car" href="/program/">탐조 프로그램 신청</a></div></div><div id="nextProg"></div></div><figure class="mphoto"><figcaption>모니터링 기록 사진</figcaption><img src="/img/monitor-crane.jpg" width="938" height="614" loading="lazy" alt="강화 갯벌에서 먹이를 찾는 두루미 세 마리"><small>사진 김정원 · 강화도습지연대 WLGI</small></figure></div></section>
 <style>/* nextprog: 띠 안 다음 탐조 카드 */
 .np-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
 .np-grid.has{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
@@ -341,7 +341,7 @@ var t=document.getElementById('mtab'),b=document.getElementById('mbox');if(t&&b)
  .wb-strip>div:nth-child(3){border-left:0;padding-left:14px;border-top:1px solid #1a1a1a}
  .wb-strip>div:nth-child(4){border-top:1px solid #1a1a1a}
 }
-.wbbox.has{margin-bottom:30px}</style>
+.wbbox.has{margin-bottom:30px}.mphoto{margin:34px 0 0;display:grid;gap:10px}.mphoto figcaption{font-size:.8rem;letter-spacing:.08em;color:#D9D1E8;font-weight:700}.mphoto img{width:100%;max-width:938px;height:auto;border-radius:14px;display:block}.mphoto small{color:#D9D1E8;font-size:.78rem}</style>
 <script>/* 「물때 맞춰 강화 탐조」 띠의 다음 탐조 카드 — wlgi.co.kr와 실시간 홈페이지가 같이 씀 (nextprog.js)
    NP_card(programs, OEPO, opt) → HTML 문자열 (다음 일정이 없으면 '')
    opt: { base: 신청 페이지 주소 앞부분('' 또는 'https://wlgi.co.kr'), asOf: 남은 자리 기준 시각 문자열, target: 링크 target } */
@@ -576,11 +576,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ylive .dnewsh a{color:#7fe9e1}
 </style>
 <section class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
-<div id="dashTide"></div>
-</div></section>
-
-<section class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
-<div id="dashWx"></div>
+<div id="dashTide" class="dgrid"></div>
 </div></section>
 
 <section id="flowmap"></section>
@@ -845,7 +841,7 @@ function newsHTML(n){
  if(NEWS==='off'||!NEWS.length)return '<p class="dsub">소식은 <a href="'+LIVEURL+'#live" target="_blank" rel="noopener">실시간 홈페이지</a>에서 볼 수 있습니다.</p>';
  const safe=u=>/^https:\/\//.test(u||'')?u:'#';
  return '<ul class="tl">'+NEWS.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,n).map(x=>'<li class="'+esc(x.group)+'"><span class="tdot"></span><div class="lmeta"><span class="lsrc">'+esc(x.source)+'</span><span>'+esc(x.date||'날짜 미표기')+'</span>'+(x.tag?'<span class="ltag">'+esc(x.tag)+'</span>':'')+'</div><a href="'+esc(safe(x.url))+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'+(x.summary?'<p>'+esc(x.summary)+'</p>':'')+'</li>').join('')+'</ul>';}
-function draw(){const T=tideNow();var tb=document.getElementById('dashTide');if(tb)tb.innerHTML=tideCard(T);var wb=document.getElementById('dashWx');if(wb)wb.innerHTML=wxCard();box.innerHTML=pointsCard(T,4)+stripCard(T)+'<div class="dnews"><div class="dnewsh"><h3><span class="dotlive"></span>최신 소식</h3><a href="'+LIVEURL+'#live" target="_blank" rel="noopener">전체 소식</a></div>'+newsHTML(3)+'</div>';}
+function draw(){const T=tideNow();var tb=document.getElementById('dashTide');if(tb)tb.innerHTML=tideCard(T)+wxCard();box.innerHTML=pointsCard(T,4)+stripCard(T)+'<div class="dnews"><div class="dnewsh"><h3><span class="dotlive"></span>최신 소식</h3><a href="'+LIVEURL+'#live" target="_blank" rel="noopener">전체 소식</a></div>'+newsHTML(3)+'</div>';}
 draw();loadFeed();setInterval(draw,60000);setInterval(loadFeed,20*60000);
 })();</script>
 <script>(function(){function t(){var d=new Date(Date.now()+9*3600e3),e=document.getElementById("yclock");if(e)e.textContent=d.toISOString().slice(11,19);}t();setInterval(t,1000);})();</script>
