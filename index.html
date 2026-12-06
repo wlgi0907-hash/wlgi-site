@@ -575,9 +575,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ylive .btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
 .ylive .dnewsh a{color:#7fe9e1}
 </style>
-<section id="dash" class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
-<div id="dashTide" style="margin-bottom:28px"></div>
+<section class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
+<div id="dashTide"></div>
+</div></section>
+
+<section class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
+<div id="dashWx"></div>
+</div></section>
+
 <section id="flowmap"></section>
+
+<section id="dash" class="dashsec ylive" style="--ybg:url(/img/hero-2.jpg)"><div class="wrap">
 <div class="dshead"><div><span class="eyebrow"><span class="ldot"></span> LIVE · 지금 강화 · <b id="yclock"></b></span><h2 style="margin:0">지금 탐조 상황판</h2></div>
 <a class="btn" href="https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now" target="_blank" rel="noopener">전체 화면 탐조 모드</a></div>
 <div id="dashTop"><p class="small">불러오는 중…</p></div>
@@ -837,7 +845,7 @@ function newsHTML(n){
  if(NEWS==='off'||!NEWS.length)return '<p class="dsub">소식은 <a href="'+LIVEURL+'#live" target="_blank" rel="noopener">실시간 홈페이지</a>에서 볼 수 있습니다.</p>';
  const safe=u=>/^https:\/\//.test(u||'')?u:'#';
  return '<ul class="tl">'+NEWS.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,n).map(x=>'<li class="'+esc(x.group)+'"><span class="tdot"></span><div class="lmeta"><span class="lsrc">'+esc(x.source)+'</span><span>'+esc(x.date||'날짜 미표기')+'</span>'+(x.tag?'<span class="ltag">'+esc(x.tag)+'</span>':'')+'</div><a href="'+esc(safe(x.url))+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'+(x.summary?'<p>'+esc(x.summary)+'</p>':'')+'</li>').join('')+'</ul>';}
-function draw(){const T=tideNow();var tb=document.getElementById('dashTide');if(tb)tb.innerHTML=tideCard(T);box.innerHTML='<div class="dgrid">'+pointsCard(T,4)+wxCard(true)+'</div>'+stripCard(T)+'<div class="dnews"><div class="dnewsh"><h3><span class="dotlive"></span>최신 소식</h3><a href="'+LIVEURL+'#live" target="_blank" rel="noopener">전체 소식</a></div>'+newsHTML(3)+'</div>';}
+function draw(){const T=tideNow();var tb=document.getElementById('dashTide');if(tb)tb.innerHTML=tideCard(T);var wb=document.getElementById('dashWx');if(wb)wb.innerHTML=wxCard();box.innerHTML=pointsCard(T,4)+stripCard(T)+'<div class="dnews"><div class="dnewsh"><h3><span class="dotlive"></span>최신 소식</h3><a href="'+LIVEURL+'#live" target="_blank" rel="noopener">전체 소식</a></div>'+newsHTML(3)+'</div>';}
 draw();loadFeed();setInterval(draw,60000);setInterval(loadFeed,20*60000);
 })();</script>
 <script>(function(){function t(){var d=new Date(Date.now()+9*3600e3),e=document.getElementById("yclock");if(e)e.textContent=d.toISOString().slice(11,19);}t();setInterval(t,1000);})();</script>
