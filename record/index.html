@@ -348,7 +348,8 @@ var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function tok(){try{return localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||''}catch(e){return ''}}
 function drop(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
-function post(d){d.website='';d.token=TOK;return fetch(API,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function post(d){d.website='';d.token=TOK;return fetch(API,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}if(!r.ok||!j||typeof j!=='object'){var e=new Error('server '+r.status);e.srv=true;e.detail=String(t||'').slice(0,300);console.warn('WLGI 기록장 서버 응답 오류',r.status,e.detail);throw e}return j})},function(x){var e=new Error('network');e.net=true;throw e})}
+var SRV_MSG='기록장 서버가 지금 응답하지 않아 저장되지 않았습니다. 적은 기록은 이 기기에 보관했고, 서버가 고쳐지면 이 페이지를 열 때 자동으로 보냅니다. 운영진에게 알려 주세요.';
 function say(el,t,ok){el.className='rmsg '+(ok?'ok':'err');el.textContent=t||''}
 var TOK=tok(), DATA=null, SITES=[], EDIT=null, busy=false;
 function kst(){return new Date(Date.now()+9*3600e3).toISOString()}
@@ -447,7 +448,7 @@ function outUI(){var o=outbox();$('fkOut').hidden=!o.length;$('fkOutTxt').textCo
 var sending=false;function flush(){var o=outbox();if(!o.length||sending||!navigator.onLine)return;sending=true;$('fkSend').disabled=true;
  post({act:'obsAdd',rec:o[0]}).then(function(j){sending=false;$('fkSend').disabled=false;if(j.auth===false){drop();gate(j.message);return}
   var rest=outbox().slice(1);ls(OK_,rest.length?rest:null);if(j.ok){load(j);fkSay('보관해 둔 기록을 보냈습니다.',true)}else fkSay('보관 기록 하나를 보내지 못했습니다: '+(j.message||''));outUI();if(rest.length)flush()})
- .catch(function(){sending=false;$('fkSend').disabled=false;outUI()})}
+ .catch(function(e){sending=false;$('fkSend').disabled=false;outUI();if(e&&e.srv)fkSay('보관한 기록을 보내지 못했습니다. 기록장 서버가 응답하지 않습니다. 운영진에게 알려 주세요.');else if(e&&e.net)fkSay('아직 연결이 약해 보관한 기록을 보내지 못했습니다.');else console.error(e)})}
 $('fkSend').onclick=flush;window.addEventListener('online',flush);
 
 function view(v){['new','log','mine'].forEach(function(k){$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});if(v!=='new')drawLog()}
@@ -499,8 +500,8 @@ $('obsForm').onsubmit=function(e){e.preventDefault();if(busy)return;var m=$('fMs
  var rec={id:EDIT||undefined,date:$('fDate').value,time:$('fTime').value,dur:$('fDur').value,obs:$('fObs').value,proto:$('fProto').value,dist:$('fDist').value,tide:$('fTide').value,site:site,lat:$('fLat').value,lng:$('fLng').value,sens:$('fSens').checked,
   species:sp,all:$('fAll').checked,threats:[].filter.call($('thr').querySelectorAll('input'),function(x){return x.checked}).map(function(x){return x.value}),note:$('fNote').value};
  busy=true;$('saveBtn').disabled=true;say(m,'저장하는 중…',true);
- post({act:'obsAdd',rec:rec}).then(function(j){busy=false;$('saveBtn').disabled=false;if(j&&j.ok===false&&j.message){var mm=j.message;if(/종/.test(mm))bad($('spRows').querySelector('.sp')||$('spRows'),mm);else if(/지점/.test(mm))bad($('fSite'),mm);else if(/날짜/.test(mm))bad($('fDate'),mm);else if(/시각/.test(mm))bad($('fTime'),mm);else if(/좌표/.test(mm))bad($('fLat'),mm)}if(!handle(j,m))return;clrBad();var was=EDIT;load(j);ls(DK,null);resetForm();chipCounts();say($('fMsg'),was?'고친 내용을 저장했습니다. 운영진이 다시 확인합니다.':'저장했습니다. 운영진이 확인하면 공식 기록이 됩니다. 고맙습니다!',true)})
-  .catch(function(){busy=false;$('saveBtn').disabled=false;if(EDIT){say(m,'연결이 원활하지 않습니다. 잠시 뒤 다시 저장해 주세요. 적은 내용은 그대로 있습니다.');return}var o=outbox();o.push(rec);ls(OK_,o);ls(DK,null);resetForm();outUI();say(m,'전파가 약해 이 기기에 보관했습니다. 인터넷이 연결되면 자동으로 보냅니다.',true)})};
+ post({act:'obsAdd',rec:rec}).then(function(j){busy=false;$('saveBtn').disabled=false;try{if(j&&j.ok===false&&j.message){var mm=j.message;if(/종/.test(mm))bad($('spRows').querySelector('.sp')||$('spRows'),mm);else if(/지점/.test(mm))bad($('fSite'),mm);else if(/날짜/.test(mm))bad($('fDate'),mm);else if(/시각/.test(mm))bad($('fTime'),mm);else if(/좌표/.test(mm))bad($('fLat'),mm)}if(!handle(j,m))return;clrBad();var was=EDIT;load(j);ls(DK,null);resetForm();chipCounts();say($('fMsg'),was?'고친 내용을 저장했습니다. 운영진이 다시 확인합니다.':'저장했습니다. 운영진이 확인하면 공식 기록이 됩니다. 고맙습니다!',true)}catch(x){console.error(x);say($('fMsg'),'저장은 되었지만 화면을 새로 그리지 못했습니다. 페이지를 새로고침해 확인해 주세요.',true)}},
+  function(e){busy=false;$('saveBtn').disabled=false;if(EDIT){say(m,e&&e.srv?'기록장 서버가 지금 응답하지 않습니다. 잠시 뒤 다시 저장해 주세요. 적은 내용은 그대로 있습니다.':'연결이 원활하지 않습니다. 잠시 뒤 다시 저장해 주세요. 적은 내용은 그대로 있습니다.');return}var o=outbox();o.push(rec);ls(OK_,o);ls(DK,null);resetForm();outUI();if(e&&e.srv)say(m,SRV_MSG);else say(m,'전파가 약해 이 기기에 보관했습니다. 인터넷이 연결되면 자동으로 보냅니다.',true)})};
 $('logout').onclick=function(){post({act:'logout'}).catch(function(){});drop();gate('로그아웃했습니다.')};
 resetForm();if(loadDraft())say($('fMsg'),'적던 기록을 불러왔습니다. 다 적었으면 저장해 주세요.',true);fkUI();outUI();$('rApp').hidden=false;$('rGate').hidden=true;$('rLoad').hidden=false;
 var EBK='wlgi_ebird_sent';function ebSent(){try{return JSON.parse(localStorage.getItem(EBK)||'[]')}catch(x){return []}}
@@ -514,7 +515,7 @@ $('ebMake').onclick=function(){var m=$('ebMsg');if(!DATA){say(m,'기록을 불�
  var ids=mine.filter(function(l){return r.skipped.every(function(x){return x.id!==l.id})}).map(function(l){return l.id});
  try{localStorage.setItem(EBK,JSON.stringify(sent.concat(ids).filter(function(v,i,A){return A.indexOf(v)===i}).slice(-2000)))}catch(x){}
  say(m,'기록 '+ids.length+'건('+r.lines.length+'종 줄)을 파일로 받았습니다.'+(sens?' 민감 위치 '+sens+'건은 뺐습니다.':'')+(noc?' 좌표 없는 '+noc+'건은 뺐습니다.':'')+' 이제 eBird 가져오기 페이지에서 올려 주세요.',true)};
-post({act:'obsList'}).then(function(j){$('rLoad').hidden=true;if(!handle(j,$('fMsg')))return;load(j);if(window.__siteSel!=null){$('fSite').value=window.__siteSel;$('siteNameWrap').hidden=window.__siteSel!=='new';window.__siteSel=null}flush()}).catch(function(){$('rLoad').textContent='지금은 인터넷이 약해 기록 목록을 못 불러왔습니다. 기록하기는 그대로 쓸 수 있고, 저장하면 이 기기에 보관했다가 연결되면 보냅니다.'});
+post({act:'obsList'}).then(function(j){$('rLoad').hidden=true;if(!handle(j,$('fMsg')))return;load(j);if(window.__siteSel!=null){$('fSite').value=window.__siteSel;$('siteNameWrap').hidden=window.__siteSel!=='new';window.__siteSel=null}flush()}).catch(function(e){if(e&&e.srv){$('rLoad').textContent='기록장 서버가 지금 응답하지 않아 기록 목록을 못 불러왔습니다. 기록하기는 그대로 쓸 수 있고, 저장하면 이 기기에 보관했다가 서버가 고쳐지면 보냅니다. 운영진에게 알려 주세요.';return}$('rLoad').textContent='지금은 인터넷이 약해 기록 목록을 못 불러왔습니다. 기록하기는 그대로 쓸 수 있고, 저장하면 이 기기에 보관했다가 연결되면 보냅니다.'});
 })();
 </script>
 
