@@ -316,13 +316,42 @@ function buildField(){
   const img = fx.createImageData(fw, fh), d = img.data;
   const curOnly = (mode === 'cur');
   const ms = curMs();
+  // 해류 보기: 자료 없는 칸(육지 쪽)을 둘레 바다 값으로 메워 검은 얼룩(먹물)이 생기지 않게
+  let seaSp = null;
+  if(curOnly && S().cur !== 'tide'){
+    seaSp = new Float32Array(fw*fh);
+    for(let j=0;j<fh;j++){
+      const lat = LAT((j+0.5)/fh*H);
+      for(let i=0;i<fw;i++){
+        const r = oceanCurrent(LON((i+0.5)/fw*W), lat, tIndex);
+        seaSp[j*fw+i] = r[2] > 0 ? r[2] : NaN;
+      }
+    }
+    for(let pass=0; pass<fw+fh; pass++){
+      const nx = seaSp.slice(); let left = 0;
+      for(let j=0;j<fh;j++) for(let i=0;i<fw;i++){
+        const q = j*fw+i; if(!isNaN(seaSp[q])) continue;
+        let s=0, n=0;
+        if(i>0    && !isNaN(seaSp[q-1]))  { s+=seaSp[q-1];  n++; }
+        if(i<fw-1 && !isNaN(seaSp[q+1]))  { s+=seaSp[q+1];  n++; }
+        if(j>0    && !isNaN(seaSp[q-fw])) { s+=seaSp[q-fw]; n++; }
+        if(j<fh-1 && !isNaN(seaSp[q+fw])) { s+=seaSp[q+fw]; n++; }
+        if(n) nx[q] = s/n; else left++;
+      }
+      seaSp = nx; if(!left) break;
+    }
+  }
   let k = 0;
   for(let j=0;j<fh;j++){
     const lat = LAT((j+0.5)/fh*H);
     for(let i=0;i<fw;i++){
       const lon = LON((i+0.5)/fw*W);
       let c, a;
-      if(curOnly){
+      if(seaSp){
+        const sp = seaSp[j*fw+i];
+        c = rampRGB(curStops(), isNaN(sp) ? 0 : sp);
+        a = 255;
+      }else if(curOnly){
         const r = currentAt(lon, lat, ms);
         c = rampRGB(curStops(), r[2]);
         a = r[2] > 0 ? Math.round(255*Math.min(1, coverage(lon,lat)*1.2))
