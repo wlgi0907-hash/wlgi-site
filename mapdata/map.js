@@ -212,13 +212,23 @@ function interp(g, lon, lat, ti, toward){
 function windAt(lon, lat, ti){ return interp(grid(), lon, lat, ti, false) || [0,0]; }
 
 /* ===================== 물때·조류·해류 ===================== */
+// 홈페이지가 가진 외포리 물때(window.WLGI_OEPO, 몇 달치)를 먼저 쓰고, 없으면 내장 자료.
+// (12-12: 내장 자료가 12-05까지뿐이라 그 뒤로 조류가 0으로 계산돼 지도에 아무것도 안 그려졌음)
+const TIDES = (window.WLGI_OEPO && Object.keys(window.WLGI_OEPO).length) ? window.WLGI_OEPO : TIDE;
 const EXT = [];
-Object.keys(TIDE).sort().forEach(d=>{
-  TIDE[d][1].forEach(([hm,h])=>EXT.push({ms:Date.parse(d+"T"+hm+":00+09:00"), h}));
+Object.keys(TIDES).sort().forEach(d=>{
+  const rows = TIDES[d] && TIDES[d][1]; if(!rows) return;
+  rows.forEach(([hm,h])=>EXT.push({ms:Date.parse(d+"T"+hm+":00+09:00"), h}));
 });
 EXT.sort((x,y)=>x.ms-y.ms);
+const LUNAR_DAY = 89428000;   // 24시간 50분 28초: 자료 밖 시각은 이 주기로 당겨 와 근사
 
 function tideAt(ms){
+  if(EXT.length >= 4){
+    const first = EXT[0].ms, lastMs = EXT[EXT.length-1].ms;
+    if(ms > lastMs) ms -= Math.ceil((ms - lastMs)/LUNAR_DAY)*LUNAR_DAY;
+    else if(ms < first) ms += Math.ceil((first - ms)/LUNAR_DAY)*LUNAR_DAY;
+  }
   let i = 0;
   while(i < EXT.length-2 && ms > EXT[i+1].ms) i++;
   const A = EXT[i], B = EXT[i+1], T = B.ms - A.ms;
@@ -642,7 +652,9 @@ function showWind(lon, lat){
 function showCur(lon, lat){
   const [,,sp,dir,t] = currentAt(lon, lat, curMs());
   $('roCur').textContent = sp.toFixed(sp<1?2:1);
-  $('roCurDir').innerHTML = sp > 0
+  $('roCurDir').innerHTML = (t && sp < 0.05)
+    ? '<span>정조 · 물 흐름이 멈춘 때</span>'
+    : sp > 0
     ? arrowSVG(dir,'#27CF8A') +
       `<span>${dirName(dir)}쪽${t ? ' · ' + (t.rising?'창조':'낙조') : ''}</span>`
     : '<span style="color:var(--dim)">자료 없음</span>';
@@ -666,7 +678,7 @@ function refreshReadout(){
     const st = $('tideState');
     st.textContent = t.rising ? '밀물 (들물)' : '썰물 (날물)';
     st.className = 'state' + (t.rising ? '' : ' ebb');
-    const day = TIDE[ymdKST(ms)];
+    const day = TIDES[ymdKST(ms)];
     $('tideMul').textContent = day ? day[0] : '';
     const nh = EXT.find(e=>e.ms>ms && e.h>400), nl = EXT.find(e=>e.ms>ms && e.h<=400);
     $('nextHigh').textContent = nh ? `${fmtDay(nh.ms)} ${fmtClock(nh.ms)} · ${nh.h}cm` : '—';
