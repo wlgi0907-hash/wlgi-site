@@ -114,13 +114,11 @@ details.post .body{white-space:pre-wrap;margin-top:10px;font-size:15px}
 .hdata{font-size:13px;margin-top:6px}.hdata table{width:auto;font-size:13px}.hdata td,.hdata th{padding:2px 10px}
 
 /* 강화 데이터 조각 */
-.arthud{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:14px;z-index:0;display:flex;flex-direction:column;text-shadow:0 1px 6px #000;pointer-events:none;color:#fff}
-.arthud b{font-size:12.5px;font-weight:600;color:#cfd6dd;letter-spacing:.04em}
-.arthud span{font-size:clamp(26px,4.4vw,48px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
-.arthud em{font-style:normal;font-size:clamp(14px,2vw,20px);font-variant-numeric:tabular-nums;color:#9fe3dd}
-.arthud small{font-size:10.5px;color:#9aa1a8;margin-top:3px}
 .arttide{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:12px;z-index:0;text-align:right;font-size:12px;color:#cfd6dd;line-height:1.5;text-shadow:0 1px 6px #000;font-variant-numeric:tabular-nums;pointer-events:none}
 .arttide b{display:block;font-size:19px;color:#fff}
+.lwatch{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:12px;z-index:2;width:clamp(96px,13vw,170px);aspect-ratio:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));pointer-events:none}.lwatch svg{width:100%;height:100%;display:block}
+.arthud{position:absolute;left:calc(clamp(96px,13vw,170px) + 26px);top:18px;z-index:1;display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 6px #000;pointer-events:none;color:#fff}
+.arthud b{font-size:13px;font-weight:600;color:#e7e2da;letter-spacing:.03em}.arthud small{font-size:11px;color:#a9a39a}
 @media (max-width:640px){.hslides{aspect-ratio:1/1}.arttide{top:auto;bottom:10px}}
 
 .capgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 40px;align-items:start}
@@ -167,159 +165,189 @@ details.post .body{white-space:pre-wrap;margin-top:10px;font-size:15px}
 <p>한강·임진강·예성강이 만나는 강화도 갯벌은 동아시아-대양주 철새이동경로의 중간 기착지입니다. 강화도습지연대(WLGI)는 저어새·두루미 같은 희귀 조류의 생태 관찰과 교육, 탐조 관광을 위해 활동하는 시민 모임입니다.</p>
 <p class="small" id="heroVisits" hidden style="margin:12px 0 0;color:#cfcac6">오늘 방문 <b id="hvToday">-</b> · 전체 방문 <b id="hvTotal">-</b></p></div><div class="sbox"><div class="stabs" role="group" aria-label="검색 대상"><button type="button" data-st="sp" aria-pressed="true">종</button><button type="button" data-st="site" aria-pressed="false">서식지</button><button type="button" class="mtab" id="mtab" aria-expanded="false" aria-controls="mbox"><svg class="mico" viewBox="-10 -4 355 355" aria-hidden="true"><path d="M6 41 L6 42 L20 45 L34 52 L50 66 L50 70 L48 72 L44 72 L41 70 L26 66 L0 64 L0 66 L29 74 L32 77 L33 82 L36 85 L36 89 L41 98 L42 123 L35 134 L30 149 L31 178 L38 194 L66 230 L91 256 L106 269 L123 275 L136 282 L134 290 L122 294 L100 294 L78 294 L56 297 L40 304 L30 318 L28 328 L38 316 L50 309 L66 307 L86 309 L80 318 L78 326 L88 316 L100 310 L124 310 L150 312 L176 316 L190 322 L180 312 L166 304 L159 300 L159 296 L167 292 L185 289 L195 290 L199 287 L222 287 L232 291 L240 291 L257 299 L303 344 L308 347 L314 347 L320 339 L331 341 L335 340 L335 338 L327 328 L289 290 L288 285 L271 263 L262 242 L242 208 L231 196 L224 186 L224 182 L208 155 L200 147 L187 138 L163 126 L149 121 L144 117 L141 111 L141 105 L138 97 L136 74 L132 64 L132 59 L128 50 L128 46 L122 42 L122 38 L118 34 L118 30 L116 27 L110 23 L108 18 L108 8 L111 0 L106 2 L87 23 L71 38 L58 43 L51 48 L47 48 L23 40Z"/></svg>소리로 찾기</button></div><form id="heroSearch" role="search"><input id="heroQ" type="search" placeholder="새 이름 (국명 · 영명 · 학명)" aria-label="검색어" autocomplete="off"><button type="submit">검색</button></form><div id="sres" class="sres" hidden aria-live="polite"></div><div class="mbox" id="mbox" hidden><b>들리는 새소리, 무슨 새인지 궁금하면</b><br>코넬대 조류학연구소의 무료 앱 <b>Merlin Bird ID</b>를 켜고 「소리 판별」을 누르면, 휴대폰이 소리를 듣고 종 이름을 알려 줍니다. 한국 새를 지원하며, 데이터 팩(한국)을 미리 받아 두면 갯벌에서도 인터넷 없이 됩니다.<div class="mlinks"><a href="https://apps.apple.com/app/id773457673" target="_blank" rel="noopener">App Store (아이폰)</a><a href="https://play.google.com/store/apps/details?id=com.labs.merlinbirdid.app" target="_blank" rel="noopener">Google Play (안드로이드)</a><a class="ghost" href="https://merlin.allaboutbirds.org/" target="_blank" rel="noopener">사용법 보기</a></div><small>판별 결과가 나오면 위 검색창에 그 이름을 넣어 확인해 보세요. · Merlin은 Cornell Lab of Ornithology의 앱이며, 강화도습지연대와 제휴 관계는 아닙니다.</small></div></div></div></div></div>
 <script>window.WLGI_ATLAS={"grid": 10, "avg": [[112, 113, 112], [126, 128, 127], [167, 166, 166], [114, 97, 89], [113, 121, 128], [102, 126, 146], [111, 150, 182], [123, 113, 107], [155, 188, 214], [123, 109, 95], [99, 99, 95], [150, 145, 145], [76, 113, 147], [140, 134, 123], [94, 80, 67], [172, 174, 174], [117, 114, 112], [125, 133, 144], [146, 122, 107], [94, 128, 157], [103, 88, 80], [146, 126, 102], [165, 137, 94], [134, 132, 128], [127, 135, 146], [117, 115, 112], [152, 132, 119], [101, 83, 58], [121, 110, 105], [131, 111, 102], [155, 130, 93], [182, 182, 182], [119, 116, 115], [101, 103, 102], [165, 169, 166], [153, 127, 88], [168, 168, 168], [151, 132, 119], [145, 118, 91], [200, 201, 199], [140, 131, 126], [117, 95, 76], [103, 141, 173], [172, 172, 172], [145, 136, 125], [120, 117, 112], [165, 176, 183], [117, 114, 112], [85, 157, 216], [166, 160, 158], [154, 129, 93], [62, 75, 72], [86, 86, 82], [77, 78, 75], [133, 124, 119], [123, 109, 95], [133, 124, 119], [111, 94, 85], [95, 113, 126], [158, 133, 96], [148, 135, 127], [103, 106, 106], [128, 136, 142], [117, 115, 108], [157, 167, 172], [88, 151, 209], [154, 156, 156], [130, 135, 143], [147, 125, 111], [157, 141, 131], [83, 136, 181], [164, 171, 175], [161, 126, 93], [89, 122, 144], [138, 124, 109], [127, 132, 140], [98, 77, 64], [184, 184, 184], [134, 104, 81], [144, 105, 81], [61, 61, 59], [81, 148, 210], [103, 106, 109], [86, 74, 63], [116, 97, 78], [147, 135, 130], [74, 74, 71], [68, 120, 168], [133, 124, 120], [166, 150, 141], [188, 191, 191], [118, 99, 90], [189, 192, 191], [166, 169, 172], [152, 125, 88], [181, 181, 181], [119, 109, 103], [101, 100, 96], [148, 150, 151], [126, 131, 130]]};</script>
-<script>/* 강화 데이터 조각: 모니터링 사진 조각으로 만든 기러기 모자이크가 달 나이(인생 100년=삭→보름)에 따라 무중력으로 날아올라 블랙홀을 돌고, 흑백과 컬러가 공존하는 3D (강화도습지연대) */
+<script>
+/* 강화 유물: 손전등에 깨어나는 고대 직물 모자이크 기러기 (강화도습지연대)
+   - 벽은 고정. 뒤는 별이 있는 우주의 진공.
+   - 어둠 속 빛바랜 유물 → 손전등 빛이 닿는 곳만 색이 살아나고, 그 조각들이 잠깐 3D로 튀어나왔다 제자리로.
+   - 달 나이에 따라 조각이 하나둘 떨어져 나가 진공 속으로 떠나고, 보름(15일)에는 흔적만 남는다. 삭(새 달)에 다시 온전해진다.
+   opt: {img, atlas, atlasAvg:[[r,g,b]..], atlasGrid, pointer:true, age:null(달 나이 직접 지정)} */
 (function(){
-const VS=`attribute float ti;varying float vti;attribute vec2 home;attribute vec4 za;attribute vec3 ca;attribute vec3 cb;
-uniform float t,M,C,asp,ps,F,TH,POP,HY,DR,SPD,SW;uniform mat4 mvp;varying vec3 vc;varying float va,vr,vm,vf,vg;
-vec3 flow(vec3 p,float t){return vec3(sin(p.y*3.1+t)+sin(p.z*4.3-t*.7)*.6,sin(p.z*3.7+t*.8)+sin(p.x*1.9+t*1.1)*.7,sin(p.x*2.2-t*.9)+sin(p.y*2.7+t*.6));}
-void main(){if(za.w>.5){float fa=POP*(1.-M)*(1.-C)*(1.+DR*.8);gl_Position=mvp*vec4(home.x*asp,home.y,za.x,1.);vc=POP>.5?vec3(.88,.68,.3):vec3(.62,.9,.86);vr=0.;vm=0.;vf=1.;vg=0.;va=fa*(.55+.25*sin(t*1.5+home.x*3.));gl_PointSize=fa>0.?max(1.5,ps*.22/gl_Position.w):0.;return;}
- float r=za.z,m=clamp((M-r*.35)/.65,0.,1.);m=m*m*(3.-2.*m);
- float j=smoothstep(r-.015,r+.015,F);float c=max(clamp(C*(1.15-r*.3),0.,1.),1.-j);
- vec3 p=vec3(home.x*asp,home.y,mix(za.x,za.y,m));
- vec3 f=flow(p*1.3+vec3(0.,0.,r*3.),t*.6)+.5*flow(p*3.1+vec3(r*5.),t*1.1);
- float ang=c*(1.6+r*2.)*(.6+length(p.xy)*.4);float cs=cos(ang),sn=sin(ang);
- vec3 q=p;q.xz=mat2(cs,-sn,sn,cs)*q.xz;
- q+=f*c*(.35+r*.45)+vec3(0.,c*c*.25*sin(r*40.+t),0.);
- float wv=sin(home.x*5.+t*1.3)*.5+sin(home.x*11.-t*.9)*.25;q.y+=wv*.018*(.3+TH)*(1.-c);q.z+=wv*.012*(.3+TH);
- float mz=POP*(1.-step(.5,m))*(1.-step(.6,c));float yy=home.y/max(HY,.01),sw=clamp((home.x*SW+.42*(1.-yy*yy)+1.)/2.42,0.,1.);
- float nz=.5+.5*sin(home.x*2.3+home.y*5.1+1.3)*cos(home.x*4.1-home.y*1.7),rw=mix(.12,.5,1.-SPD);
- float gd=step(.5,dot(ca,vec3(.3,.59,.11)))*step(.88,fract(r*37.3));
- float th=clamp(mix(mix(sw,nz,.3),fract(r*7.13),rw)*.92+gd*.07,0.,.999);
- float fl=clamp((DR-th)/mix(.11,.05,SPD),0.,1.)*mz;
- float r1=fract(r*13.1),r2=fract(r*29.7),r3=fract(r*53.3),e=fl*fl*(3.-2.*fl);
- vec3 dir=normalize(vec3(r1-.5,.35+r2*.9,(r3-.3)*.9));
- float an2=e*(2.+r2*4.)*(r1>.5?1.:-1.)+t*.15*e,ca_=cos(an2),sa_=sin(an2);
- vec3 off=dir*e*mix(1.,1.7,SPD);off.xz=mat2(ca_,-sa_,sa_,ca_)*off.xz;
- off+=flow(q*2.3+vec3(r*9.),t*(.35+r3*.5))*e*mix(.32,.14,SPD);
- off+=vec3(sin(t*(.6+r1)+r*40.),cos(t*(.5+r2)+r*30.),sin(t*(.4+r3)+r*20.))*e*.05;
- q+=off;
- float ob=smoothstep(.3,.9,fl)*mz;
- if(ob>0.){float sp_=(.07+r2*.16)*(r1>.5?1.:-1.),an=t*sp_+r*6.2832,R_=.55+r3*r3*2.6;
-  vec3 o=vec3(cos(an)*R_*1.55,sin(an*1.3+r*9.)*.12*R_+(r2-.5)*.35+sin(an)*.18*R_,sin(an)*R_-1.15);
-  q=mix(q,o,ob);}
- gl_Position=mvp*vec4(q,1.);
- vc=mix(ca,cb,m);float g=c*.4;vc=mix(vc,vc*1.15+vec3(.05,.08,.14),g);vc=mix(vc,mix(vec3(.55,.42,.28),vec3(.22,.5,.72),TH),.16*(1.-c));va=mix(1.,.32,c)*mix(.45,1.,j);
- float out_=max(step(.9,abs(home.x)),step(.9*HY,abs(home.y)));va*=1.-POP*(1.-m)*(1.-c)*out_*(1.-smoothstep(.0,.08,p.z))*(1.-ob);
- vti=ti;vr=r+fl*(.6+r*1.7)+fl*t*(fract(r*3.7)-.5)*.6;vf=fl>0.?cos(t*(1.+fract(r*5.3)*2.5)+r*30.):1.;vm=POP*step(m,.5)*step(c,.6);va*=1.-smoothstep(.25,.5,fl)*(1.-smoothstep(.5,.85,fl))*.35;
- if(vm>.5){float L=dot(ca,vec3(.3,.59,.11)),h=fract(r*91.7),h2=fract(r*37.3);
-  vec3 w=ca*vec3(1.05,1.,.88);w=mix(w,floor(w*9.+h*.9)/9.,.6);w*=.84+.3*h;w=mix(w,vec3(dot(w,vec3(.33))),.12);
-  if(L>.5&&h2>.88)w=mix(w,vec3(.95,.72,.28)*(.85+.3*sin(t*1.7+r*60.)),.75);
-  if(L<.3&&h2>.86)w=mix(w,vec3(.32,.38,.3),.5);
-  float g_=fl>.05?smoothstep(-.35,.35,sin(t*(.3+fract(r*17.)*.7)+r*50.)):smoothstep(.62,.92,.5+.5*sin(home.x*1.8+home.y*1.2-t*.35));
-  vg=g_;vc=mix(w,vec3(dot(w,vec3(.3,.59,.11)))*vec3(1.,.98,.95),g_);}
- gl_PointSize=min(ps*(1.-c*.6)/gl_Position.w*(vm>.5?1.12:1.),ps*.9);}`;
-const FS=`precision mediump float;varying vec3 vc;varying float va,vr,vm,vf,vti,vg;uniform sampler2D atl;uniform float G,USE;void main(){vec2 d=gl_PointCoord-.5;
-if(vm>.5){float a=(vr-.5)*.55,cs=cos(a),sn=sin(a);vec2 q=mat2(cs,-sn,sn,cs)*d;q.x/=max(.18,abs(vf));float k=max(abs(q.x)*(1.+fract(vr*13.)*.25),abs(q.y)*(1.+fract(vr*7.)*.25));if(k>.42)discard;float bev=.92+.5*(-q.x-q.y)*smoothstep(.2,.42,k);float ed=smoothstep(.42,.34,k);vec3 col=vc;if(USE>.5){vec2 tu=clamp(vec2(q.x,-q.y)/.84+.5,0.,1.);vec2 ce=vec2(mod(vti,G),floor(vti/G));vec3 ph=texture2D(atl,(ce+tu)/G).rgb;ph=mix(ph,vec3(dot(ph,vec3(.3,.59,.11))),vg);float pl=dot(ph,vec3(.3,.59,.11));col=mix(ph,vc*(.5+pl),.55);}gl_FragColor=vec4(col*bev*mix(.45,1.,ed),va);return;}
-float e=dot(d,d);if(e>.25)discard;gl_FragColor=vec4(vc,va*(1.-e*1.6));}`;
+const SYN=29.530589,HALF=SYN/2;
+function moonAge(ms){const a=((ms-Date.UTC(2000,0,6,18,14))/864e5)%SYN;return a<0?a+SYN:a}
+function phaseEn(a){const d=Math.floor(a)+1;return d<=1||d>=30?'New moon':d<=6?'Waxing crescent':d<=9?'First quarter':d<=13?'Waxing gibbous':d<=16?'Full moon':d<=21?'Waning gibbous':d<=24?'Last quarter':'Waning crescent'}
+function lostAt(a){return a>=HALF?1:a/HALF} // 0 삭 → 1 보름, 보름 뒤 그믐까지 흔적만
 
-function persp(f,a,n,fa){const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]}
-function mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
-function rotY(a){const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]}
-function rotX(a){const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]}
-function trans(x,y,z){return[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]}
-const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
-const LOOP=30;
-const SP=[[1990,294],[1994,351],[1995,430],[1996,551],[1997,535],[1998,613],[1999,586],[2000,660],[2001,828],[2002,969],[2003,1069],[2004,1206],[2005,1475],[2006,1679],[2007,1695],[2008,2065],[2009,2041],[2010,2347],[2011,1839],[2012,2693],[2013,2725],[2014,2726],[2015,3272],[2016,3356],[2017,3941],[2018,3941],[2019,4463],[2020,4864],[2021,5222],[2022,6162],[2023,6603],[2024,6988],[2025,7081],[2026,7746]];
-const CR=[[1996,1850],[2013,2800],[2015,3050],[2018,3431],[2021,3800],[2025,4600]];
-function at(tab,y){if(y<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++){if(y<=tab[i][0]){const a=tab[i-1],b=tab[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}}return tab[tab.length-1][1]}
-// 강화 외포리 물때: 접속한 날(한국 시간)과 앞뒤 날의 만조·간조로 곡선을 만듦. 자료(window.WLGI_OEPO)가 없는 날은 가장 가까운 날 값을 '참고값'으로 씀
-let TD=[[-3.98,178],[2.07,687],[8.72,179],[14.62,682],[21.02,174],[26.6,690]],TDI={md:'11월 5일',ref:true,hi:687,lo:174},TDday='';
-function buildTD(){const k=new Date(Date.now()+9*3600e3),today=k.toISOString().slice(0,10);if(TDday===today)return;const O=window.WLGI_OEPO;if(!O)return;
- const ds=Object.keys(O).sort();if(!ds.length)return;let d=today,ref=false;
- if(!O[d]){ref=true;const t0=Date.parse(today);d=ds.reduce((b,x)=>Math.abs(Date.parse(x)-t0)<Math.abs(Date.parse(b)-t0)?x:b,ds[0]);}
- const i=ds.indexOf(d),ev=[];[-1,0,1].forEach(o=>{const dt=ds[i+o];if(dt&&O[dt])O[dt][1].forEach(e=>{const p=String(e[0]).split(':');ev.push([(+p[0])+(+p[1])/60+24*o,+e[1]])})});
- ev.sort((a,b)=>a[0]-b[0]);if(ev.length<2)return;const day=ev.filter(e=>e[0]>=-1&&e[0]<=25);
- TD=ev;TDI={md:(+d.slice(5,7))+'월 '+(+d.slice(8))+'일',ref,hi:Math.max(...day.map(e=>e[1])),lo:Math.min(...day.map(e=>e[1]))};TDday=today;}
-function tideAt(hr){for(let i=1;i<TD.length;i++){if(hr<=TD[i][0]){const a=TD[i-1],b=TD[i],u=(hr-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(.5-.5*Math.cos(Math.PI*u))}}return TD[TD.length-1][1]}
-let HUD={};
-// 달 나이(일): 2000-01-06 18:14 UTC 신월 기준, 삭망월 29.530589일. 보름(14.77일)에 조각이 모두 떨어지고, 그 뒤 그믐까지 다시 붙는다
-function moonAge(ms){const a=((ms-Date.UTC(2000,0,6,18,14))/864e5)%29.530589;return a<0?a+29.530589:a}
-function dropAt(a){a=((a%29.530589)+29.530589)%29.530589;const h=14.765,e=u=>u+Math.sin(2*Math.PI*u)/(2*Math.PI);return a<=h?e(a/h):1-e((a-h)/h)}
-// 사리(삭·망) 1, 조금(상현·하현) 0: 사리엔 조각이 빨리·무리 지어·굴러 떨어지고, 조금엔 한 조각씩 천천히 나풀거리며 떨어진다
-function tideAmp(a){return Math.abs(Math.cos(2*Math.PI*a/29.530589))}
-function moonNameEn(a){const d=Math.floor(a)+1;return d<=1||d>=30?'New moon':d<=6?'Waxing crescent':d<=10?'First quarter':d<=13?'Waxing gibbous':d<=16?'Full moon':d<=20?'Waning gibbous':d<=24?'Last quarter':'Waning crescent'}
-function moonName(a){const d=Math.floor(a)+1;return d<=1||d>=30?'삭':d<=6?'초승달':d<=10?'상현달':d<=13?'차오르는 달':d<=16?'보름달':d<=20?'기우는 달':d<=24?'하현달':'그믐달'}
-function timeline(T){T=T%LOOP;let M=0,C=0,F=1,sp=0,yr=2026,ct=7746;
- if(T<9){const u=sm((T-1.2)/7.6);yr=1990+u*36;ct=at(SP,yr);F=ct/7746;}
- else if(T<12){}
- else if(T<14.5){C=sm((T-12)/2.5)}
- else if(T<24){sp=1;M=sm((T-14.5)/2.5);C=1-sm((T-15.2)/2.6);const u=sm((T-16.5)/7);yr=1996+u*29;ct=at(CR,yr);F=ct/4600;}
- else if(T<27){sp=1;M=1;yr=2025;ct=4600}
- else{sp=1;M=1-sm((T-28)/2);C=sm((T-27)/1.6);yr=2025;ct=4600;F=1-sm((T-28.5)/1.5)*(1-294/7746);if(T>28.5){sp=0;yr=1990;ct=294}}
- return{M,C,F,sp,yr:Math.floor(yr),ct:Math.round(ct)}}
+const VS=`precision highp float;
+attribute vec2 P;attribute vec3 CO;attribute vec4 R;
+uniform float uT,uAsp,uD,uSz,uF,uW,uFT,uAm,uLR,uVac,uPK;uniform vec3 uTr[10];
+varying vec3 vC,vA;varying float vL,vS,vR,vTi,vPop,vTrace,vAl;
+float beam(vec2 p,vec3 L){float d=length(p-L.xy)/uLR;float b=1.-smoothstep(mix(.25,.6,uVac),1.1,d);return L.z*b*(.6+.4*b);}
+void main(){
+ vec2 p=P;float r=R.x,th=R.y,ti=R.z,r2=R.w;
+ float lit=beam(p,uTr[0]);float rev=lit;for(int i=1;i<10;i++)rev=max(rev,beam(p,uTr[i]));
+ float gone=step(th,uF-uW);float fallz=(1.-gone)*step(th,uF);
+ float fp=fallz*clamp(uFT*1.25-fract(r*7.13)*.25-(uF-th)/max(uW,1e-4)*.0,0.,1.);fp=fp*fp*(3.-2.*fp);
+ float pop=(1.-gone)*(1.-fp)*lit*lit*(.10+.22*r2)*uPK;
+ vec3 q=vec3(p,pop);
+ float ang=fp*(3.+r*6.)*(r2>.5?1.:-1.);
+ q+=vec3((fract(r*3.3)-.5)*1.6,(fract(r*5.7)-.5)*1.1+.2,-6.5+fract(r*9.1)*9.)*fp;
+ vec4 cp=vec4(q.x/uAsp,q.y,0.,1.);float dz=uD-q.z;cp.xy*=uD/dz;
+ gl_Position=cp;
+ gl_PointSize=uSz*uD/dz*(1.+pop*1.2);
+ vL=max(rev*.8,lit*1.15);vS=lit;vR=r+ang;vTi=ti;vPop=pop*6.+fp;vTrace=gone;vAl=1.-smoothstep(.6,1.,fp);
+ float Lm=dot(CO,vec3(.3,.59,.11));vA=vec3(Lm)*vec3(.82,.72,.58);vC=CO;
+}`;
+const FS=`precision highp float;uniform sampler2D uAt;uniform float uG,uUse,uAm;
+varying vec3 vC,vA;varying float vL,vS,vR,vTi,vPop,vTrace,vAl;
+void main(){vec2 d=gl_PointCoord-.5;float a=(fract(vR*9.1)-.5)*.16+vR*.0,cs=cos(a),sn=sin(a);vec2 q=mat2(cs,-sn,sn,cs)*d;
+ float k=max(abs(q.x)*(1.+fract(vR*13.)*.12),abs(q.y)*(1.+fract(vR*7.)*.12));
+ if(vTrace>.5){float e=smoothstep(.43,.40,k)*smoothstep(.33,.37,k);if(e<.02)discard;gl_FragColor=vec4(mix(vec3(.45,.42,.38),vC,.35*vL)*(.5+.8*vL),e*(.28+.5*vL));return;}
+ vec2 o=vec2(-.06,.06)*clamp(vPop,0.,1.);
+ float kf=max(abs(q.x-o.x*.5)*(1.+fract(vR*13.)*.12),abs(q.y-o.y*.5)*(1.+fract(vR*7.)*.12));
+ if(kf>.40){float ks=max(abs(q.x+o.x)*(1.+fract(vR*13.)*.12),abs(q.y+o.y)*(1.+fract(vR*7.)*.12));if(ks<.42&&vPop>.02){gl_FragColor=vec4(vC*.22*vL,.8*vAl);return;}discard;}
+ vec2 tu=clamp(vec2(q.x,-q.y)/.8+.5,0.,1.);vec3 ph=vC;
+ if(uUse>.5){vec2 ce=vec2(mod(vTi,uG),floor(vTi/uG));ph=texture2D(uAt,(ce+tu)/uG).rgb;}
+ float pl=dot(ph,vec3(.3,.59,.11));
+ vec3 alive=mix(ph,vC*(.6+.8*pl),.74);float al_=dot(alive,vec3(.33));alive=clamp(mix(vec3(al_),alive,1.45)*1.25,0.,1.);
+ vec3 aged=mix(vec3(pl),vA*(.7+.6*pl),.7)*vec3(.95,.88,.74);
+ float wv=.5+.5*sin((q.x*1.+q.y)*48.)*sin((q.x-q.y)*48.);aged*=.82+.28*wv;
+ vec3 col=mix(aged*uAm,alive,clamp(vL,0.,1.));col+=vec3(1.,.82,.55)*vS*.12;
+ float bev=.9+.45*(-q.x+q.y)*smoothstep(.22,.40,kf);float ed=smoothstep(.40,.33,kf);
+ gl_FragColor=vec4(col*bev*mix(.55,1.,ed),vAl);}`;
+const BVS=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const BFS=`precision highp float;uniform vec2 uR;uniform float uT,uV;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 p=gl_FragCoord.xy/uR.y;vec3 c=vec3(.004,.005,.011);
+ for(int i=0;i<3;i++){float s=90.+float(i)*110.;vec2 g=floor(p*s);float v=h(g+float(i)*7.);if(v>.985){vec2 f=fract(p*s)-.5;float b=smoothstep(.22,0.,length(f))*(.4+.6*sin(uT*(1.+v*3.)+v*90.));c+=vec3(.75,.8,1.)*b*(.35+.65*float(2-i)/2.);}}
+ c+=vec3(.05,.035,.07)*pow(n(p*2.2+uT*.01),3.)*.6;
+ vec2 q=(gl_FragCoord.xy-.5*uR)/uR.y;float rr=length(q);float sw=fract(rr*.6-uT*.05);
+ vec3 vac=vec3(.02,.03,.07)*(1.-rr*.6)+vec3(.12,.16,.3)*pow(n(q*1.6+vec2(uT*.02,0.)),4.)*1.2+vec3(.35,.4,.6)*exp(-pow((sw-.5)*18.,2.))*.05;
+ for(int i=0;i<2;i++){vec2 g=floor(q*(60.+float(i)*70.)+uT*vec2(.0,.25*(float(i)+1.)));float v=h(g+31.);if(v>.992)c+=vec3(.8,.85,1.)*uV*.8*smoothstep(.3,0.,length(fract(q*(60.+float(i)*70.)+uT*vec2(0.,.25*(float(i)+1.)))-.5));}
+ c=mix(c,c+vac,uV);gl_FragColor=vec4(c,1.);}`;
 
-
-// 인터스텔라풍 블랙홀 배경: 검은 구, 빛고리, 앞을 가로지르는 강착 원반, 위아래로 휘어 보이는 뒤쪽 원반, 휘어진 별빛
-function blackhole(){const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1s;pointer-events:none';
- const g=cv.getContext('webgl',{antialias:false});if(!g)return null;
- const fs=`precision highp float;uniform vec2 R;uniform float t,K;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
- vec3 disk(float x,float y,float th,float br){float ax=abs(x);if(ax<.255)return vec3(0.);float b=exp(-abs(y)/th)*smoothstep(1.9,.3,ax)*smoothstep(.25,.36,ax);
-  float st=n(vec2(x*9./ax-t*.9*sign(x),y*40.))*.6+n(vec2(ax*30.-t*1.7,y*90.))*.4;float dop=1.+.45*sign(-x);
-  return b*br*(.55+.9*st)*dop*mix(vec3(1.,.55,.22),vec3(1.,.93,.8),exp(-abs(y)/(th*.5)));}
- void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;p.y-=.02;p*=1.25;p=mat2(.996,-.087,.087,.996)*p;float r=length(p);
-  vec2 q=p*(1.+.09/max(r*r,.01));vec2 sg=floor(q*160.);float s=step(.9965,h(sg))*h(sg+3.)*(.6+.4*sin(t*2.+h(sg)*40.));
-  vec3 col=vec3(.012,.012,.02)+s*vec3(.9,.92,1.)*smoothstep(.27,.45,r)+vec3(.05,.03,.06)*n(q*3.)*.5;
-  float ring=exp(-abs(r-.29)*55.)*1.1+exp(-abs(r-.33)*14.)*.35;col+=ring*vec3(1.,.8,.55);
-  float lx=p.x,ly=abs(p.y)-sqrt(max(0.,.29*.29*1.9-p.x*p.x*.85));col+=disk(lx*1.15,ly,.022,.75)*smoothstep(.95,.1,abs(p.x))*step(.0,.29*1.38-abs(p.x));
-  col*=step(.27,r)+ (1.-step(.27,r))*0.;
-  col+=disk(p.x,p.y+.01*p.x,.012,1.25)*step(-.012,-p.y+.0)*1.+disk(p.x,p.y,.016,.9)*step(.27,r);
-  col=1.-exp(-col*1.25);col*=K;gl_FragColor=vec4(col,1.);}`;
- const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
- const sh=(ty,src)=>{const o=g.createShader(ty);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o};
- let pr;try{pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,vs));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);g.useProgram(pr);}catch(e){console.log(e);return null}
- const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
- const uR=g.getUniformLocation(pr,'R'),ut=g.getUniformLocation(pr,'t'),uK=g.getUniformLocation(pr,'K');let sc=1;
- return{cv,size(w,h){sc=Math.min(1.5,window.devicePixelRatio||1)*.75;cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);g.viewport(0,0,cv.width,cv.height)},
-  draw(T,M,C){g.uniform2f(uR,cv.width,cv.height);g.uniform1f(ut,T);g.uniform1f(uK,(1.-M)*(1.-C*.6));g.drawArrays(g.TRIANGLE_STRIP,0,4)}}}
-window.WLGIart=function(box,srcA,srcB,opt){opt=opt||{};let ended=false;
- const cv=document.createElement('canvas');cv.className='hart';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1s;pointer-events:none';
+window.WLGIrelic=function(box,opt){opt=opt||{};
+ const cv=document.createElement('canvas');cv.className='hart';cv.setAttribute('aria-hidden','true');
+ cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .8s;touch-action:pan-y';
  const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl)return null;
- const hud=document.createElement('div');hud.className='arthud';hud.setAttribute('aria-hidden','true');hud.innerHTML='<b></b><span></span><em></em><small></small>';
- const tide=document.createElement('div');tide.className='arttide';tide.setAttribute('aria-hidden','true');
- [hud,tide].forEach(x=>{x.style.opacity=0;x.style.transition='opacity 1s'});
- function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
- let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);}catch(e){return null}
- const BH=opt.pop?blackhole():null;if(BH)box.appendChild(BH.cv);box.appendChild(cv);box.appendChild(hud);box.appendChild(tide);
- const U=n=>gl.getUniformLocation(pr,n);let W=0,H=0,dpr=1,N=0,NN=0,GW=300,GH=141,imgs=null,on=false,t0=0,raf=0,built=false;
- function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);if(BH)BH.size(W,H);}
- function sample(img,gw,gh,bl){const c=document.createElement('canvas');c.width=gw;c.height=gh;const g=c.getContext('2d');if(bl)g.filter='blur('+bl+'px)';const s=Math.max(gw/img.width,gh/img.height);g.drawImage(img,(gw-img.width*s)/2,(gh-img.height*s)/2,img.width*s,img.height*s);return g.getImageData(0,0,gw,gh).data}
- function build(){const A=imgs[0],B=imgs[1],gw=opt.pop?(W<600?76:112):(W<600?190:292),gh=Math.round(gw*(opt.pop?Math.min(.66,Math.max(.47,H/W)):.47));GW=gw;GH=gh;const a=sample(A,gw,gh),b=sample(B,gw,gh),ab=opt.pop?sample(A,gw,gh,gw/55):a;N=gw*gh;const FR=opt.pop?frame(gh/gw):[];const NT=N+FR.length/3;
-  const home=new Float32Array(NT*2),za=new Float32Array(NT*4),ca=new Float32Array(NT*3),cb=new Float32Array(NT*3);
-  for(let n=0;n<FR.length/3;n++){const i=N+n;home[i*2]=FR[n*3];home[i*2+1]=FR[n*3+1];za[i*4]=za[i*4+1]=FR[n*3+2];za[i*4+3]=1;}
-  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x,k=i*4;const jx=opt.pop?(Math.random()-.5)*.3:0,jy=opt.pop?(Math.random()-.5)*.3:0;home[i*2]=((x+jx)/(gw-1)-.5)*2;home[i*2+1]=(.5-(y+jy)/(gh-1))*2*(gh/gw);
-   const la=(a[k]*.3+a[k+1]*.59+a[k+2]*.11)/255,lb=(b[k]*.3+b[k+1]*.59+b[k+2]*.11)/255;const lbA=(ab[k]*.3+ab[k+1]*.59+ab[k+2]*.11)/255;za[i*4]=opt.pop?(function(v){v=Math.min(1,Math.max(0,(.6-v)/.42));return v*v*(3-2*v)*.62-.27})(lbA):(opt.invA?(.45-la):(la-.45))*.42;za[i*4+1]=(lb-.45)*.42;za[i*4+2]=Math.random();
-   for(let j=0;j<3;j++){ca[i*3+j]=a[k+j]/255;cb[i*3+j]=b[k+j]/255}}
-  const att=(name,arr,n)=>{const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
-  const tia=new Float32Array(NT);if(opt.pop&&window.WLGI_ATLAS){const AV=WLGI_ATLAS.avg;for(let i=0;i<N;i++){const R_=ca[i*3]*255,G_=ca[i*3+1]*255,B_=ca[i*3+2]*255;let b=[[1e9,0],[1e9,0],[1e9,0]];for(let j=0;j<AV.length;j++){const dr=AV[j][0]-R_,dg=AV[j][1]-G_,db=AV[j][2]-B_,dd=dr*dr*.3+dg*dg*.59+db*db*.11;if(dd<b[2][0]){b[2]=[dd,j];b.sort((x,y)=>x[0]-y[0])}}tia[i]=b[Math.floor(Math.random()*3)][1]}}
-  att('home',home,2);att('za',za,4);att('ca',ca,3);att('cb',cb,3);att('ti',tia,1);NN=NT;built=true;}
- function frame(hy){const o=[],I=.9,B=.62,Z=-.75,seg=(a,b,n)=>{for(let k=0;k<=n;k++){const u=k/n;o.push(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)}};
-  const f=[[-I,-I*hy,0],[I,-I*hy,0],[I,I*hy,0],[-I,I*hy,0]],k=[[-B,-B*hy,Z],[B,-B*hy,Z],[B,B*hy,Z],[-B,B*hy,Z]];
-  for(let q=0;q<4;q++){seg(f[q],f[(q+1)%4],260);seg(k[q],k[(q+1)%4],160);seg(f[q],k[q],90)}return o}
- function draw(T){const DM=window.WLGIdemo||{},TT=DM.hold&&opt.pop?10.5:T,{M,C,F,sp,yr,ct}=timeline(TT);
-  const ag=DM.age!=null?DM.age:moonAge(Date.now()),tl=TT%LOOP,DRv=DM.age!=null?dropAt(ag):dropAt(ag-.25)+(dropAt(ag)-dropAt(ag-.25))*sm((tl-8)/4.5);
-  if(sp||!opt.geese){hud.children[0].textContent=sp?'두루미 · 세계 개체수':'저어새 · 세계 개체수';hud.children[1].textContent=yr;hud.children[2].textContent=ct.toLocaleString('ko-KR')+'마리';
-  hud.children[3].textContent=sp?'자료: ICF·국제두루미네트워크·IUCN·Lee(2025) 추정':'자료: 홍콩조류협회 국제 저어새 동시센서스';}
-  else{hud.children[0].textContent='Greater White-fronted Goose';hud.children[1].textContent='겨울 손님';hud.children[2].textContent='';const ld=Math.floor(ag)+1;const ta=tideAmp(ag);const ag2=(((ag%29.530589)+29.530589)%29.530589),life=ag2<=14.765?Math.floor(ag2/14.765*100):Math.floor((ag2-14.765)/14.765*100);hud.children[1].textContent=ag2<=14.765?('인생 '+life+'세'):('새 생명 '+life+'%');hud.children[2].textContent=ag2<=14.765?'해마다 약 '+Math.round(N/100).toLocaleString('ko-KR')+'조각이 날아오름':'날아간 조각이 돌아와 다시 붙는 중';hud.children[3].textContent='Lunar day '+ld+' · '+moonNameEn(ag)+(ta>.8?' · Spring tide':ta<.3?' · Neap tide':'')+' · '+Math.round(DRv*100)+'% of tiles '+(ag2<=14.765?'flown':'away');}
-  buildTD();const hr=(T%LOOP)/LOOP*24,th=tideAt(hr),TH=Math.min(1,Math.max(0,(th-TDI.lo)/Math.max(1,TDI.hi-TDI.lo)));
-  const hh=String(Math.floor(hr)).padStart(2,'0')+':'+String(Math.floor(hr%1*60)).padStart(2,'0');
-  tide.innerHTML='강화 외포리 물때 · '+TDI.md+(TDI.ref?' (참고값)':'')+' · '+hh+'<b>'+Math.round(th)+' cm</b>'+(TH>.75?'만조 무렵':TH<.25?'간조 무렵':th>tideAt(hr-.1)?'밀물':'썰물');
-  const asp=W/H,tf=Math.tan(.31),hy=GH/GW,d=(opt.pop?Math.max:Math.min)(hy/tf,1/(tf*asp))*1.02,pa=persp(.62,asp,.05,20);
-  const v=mul(trans(0,0,-(d*(opt.pop?1.08:1)+C*.45)),mul(rotX(-.1+Math.sin(T*.17)*.05),rotY(Math.sin(T*.22)*(opt.pop?.3:.28))));
-  gl.uniformMatrix4fv(U('mvp'),false,new Float32Array(mul(pa,v)));gl.uniform1f(U('t'),T);gl.uniform1f(U('M'),M);gl.uniform1f(U('C'),C);gl.uniform1f(U('asp'),1);gl.uniform1f(U('F'),F);gl.uniform1f(U('TH'),TH);gl.uniform1f(U('POP'),opt.pop?1:0);gl.uniform1f(U('DR'),opt.pop?DRv:0);gl.uniform1f(U('SPD'),tideAmp(ag));gl.uniform1f(U('SW'),(((ag%29.530589)+29.530589)%29.530589)<=14.765?1:-1);gl.uniform1f(U('HY'),GH/GW);
-  gl.uniform1f(U('ps'),(H*dpr/GW)/tf*1.55*(asp<1?1/asp*.62:1));
-  if(opt.pop)gl.clearColor(0,0,0,0);else gl.clearColor(.012,.015,.022,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);if(C>.08)gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-  if(BH)BH.draw(T,M,C);gl.drawArrays(gl.POINTS,0,NN);}
- function loop(now){if(!on)return;const T=(now-t0)/1000;if(opt.end&&!ended&&T>=26.2&&!(window.WLGIdemo&&window.WLGIdemo.hold&&opt.pop)){ended=true;opt.end();}if(!document.hidden)draw(T);raf=requestAnimationFrame(loop)}
- const ready=Promise.all([srcA,srcB].concat(opt.pop&&opt.atlas?[opt.atlas]:[]).map(s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s}))).then(L=>{imgs=L;if(L[2]){const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,L[2]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(U('atl'),0);gl.uniform1f(U('G'),window.WLGI_ATLAS?WLGI_ATLAS.grid:10);gl.uniform1f(U('USE'),window.WLGI_ATLAS?1:0);}});
- function show(v){if(v===on)return;on=v;[cv,hud,tide].concat(BH?[BH.cv]:[]).forEach(x=>x.style.opacity=v?1:0);
-  if(v){ready.then(()=>{if(!on)return;size();if(!built||cv.dataset.w!=W){build();cv.dataset.w=W}t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)})}
-  else setTimeout(()=>{if(!on)cancelAnimationFrame(raf)},1100);}
- addEventListener('resize',()=>{if(on){size();build();cv.dataset.w=W}});
- return{show,dur:LOOP*1000};};
+ const mk=(vs,fs)=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p};
+ let TP,BP;try{TP=mk(VS,FS);BP=mk(BVS,BFS)}catch(e){console.log(e);return null}
+ const hud=document.createElement('div');hud.className='arthud';hud.setAttribute('aria-hidden','true');hud.innerHTML='<b>Greater White-fronted Goose</b><small></small><small></small>';hud.style.opacity=0;hud.style.transition='opacity 1s';
+ box.appendChild(cv);box.appendChild(hud);
+ const qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ let W=0,H=0,dpr=1,N=0,buf=null,img=null,atl=null,on=false,t0=0,raf=0,built=false,asp=1,sz=1;
+ const U=(p,n)=>gl.getUniformLocation(p,n);
+ function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);asp=W/H}
+ function sample(im,gw,gh){const c=document.createElement('canvas');c.width=gw;c.height=gh;const g=c.getContext('2d');const s=Math.max(gw/im.width,gh/im.height);g.drawImage(im,(gw-im.width*s)/2,(gh-im.height*s)/2,im.width*s,im.height*s);return g.getImageData(0,0,gw,gh).data}
+ function build(){const gw=W<600?64:120,gh=Math.max(8,Math.round(gw/asp));const a=sample(img,gw,gh);N=gw*gh;sz=cv.width/gw*1.1;
+  const D=new Float32Array(N*9),AV=opt.atlasAvg||[];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x,k=i*4,o=i*9;
+   const jx=(Math.random()-.5)*.28,jy=(Math.random()-.5)*.28;D[o]=((x+.5+jx)/gw*2-1)*asp;D[o+1]=1-(y+.5+jy)/gh*2;
+   let R_=a[k],G_=a[k+1],B_=a[k+2];
+   R_=Math.min(255,Math.max(0,(R_-128)*1.25+128));G_=Math.min(255,Math.max(0,(G_-128)*1.25+128));B_=Math.min(255,Math.max(0,(B_-128)*1.25+128));
+   D[o+2]=R_/255;D[o+3]=G_/255;D[o+4]=B_/255;
+   const r=Math.random(),nx=x/gw,ny=y/gh,blob=.5+.5*Math.sin(nx*9.1+1.3)*Math.cos(ny*7.3-.4);
+   D[o+5]=r;D[o+6]=Math.min(.999,blob*.35+Math.random()*.65);
+   let best=[[1e9,0],[1e9,0],[1e9,0]];for(let j=0;j<AV.length;j++){const dr=AV[j][0]-R_,dg=AV[j][1]-G_,db=AV[j][2]-B_,dd=dr*dr*.3+dg*dg*.59+db*db*.11;if(dd<best[2][0]){best[2]=[dd,j];best.sort((m,n)=>m[0]-n[0])}}
+   D[o+7]=best[Math.floor(Math.random()*3)][1];D[o+8]=Math.random();}
+  if(!buf)buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,D,gl.STATIC_DRAW);built=true}
+ // 손전등: 처음엔 자동으로 유물을 훑고, 마우스·손가락이 올라오면 따라간다
+ let ptr=null,ptrT=-99;const trail=[],SM={},HI=[];
+ function toWorld(e){const b=cv.getBoundingClientRect();return[((e.clientX-b.left)/b.width*2-1)*asp,1-(e.clientY-b.top)/b.height*2]}
+ if(opt.pointer!==false){box.addEventListener('pointermove',e=>{ptr=toWorld(e);ptrT=performance.now()/1000});box.addEventListener('pointerdown',e=>{ptr=toWorld(e);ptrT=performance.now()/1000});}
+ // 손전등 길(사진 기준 위치 0~1): 오른쪽 아래 → 천천히 가운데오른쪽 두 마리 → 갑자기 오른쪽 한 마리 → 빠르게 왼쪽 두 마리 → 왼쪽 두 마리를 훑음 → 빛이 넓어지며 전체
+ const KF=[[0,.93,.92,.42],[1.2,.93,.92,.42],[4.4,.64,.34,.42],[5.2,.66,.38,.42],[5.45,.94,.30,.40],[6.7,.93,.34,.40],[7.15,.24,.36,.42],[8.1,.17,.42,.42],[9.2,.29,.32,.42],[12.6,.5,.5,3.2]];
+ const EZ=[0,0,1,1,0,1,1,1,1,1];
+ function autoBeam(t){let i=1;while(i<KF.length-1&&t>KF[i][0])i++;const a=KF[i-1],b=KF[i];let u=Math.min(1,Math.max(0,(t-a[0])/Math.max(1e-3,b[0]-a[0])));if(EZ[i]===1)u=u*u*(3-2*u);else if(EZ[i]===0)u=1-Math.pow(1-u,4);
+  const ix=a[1]+(b[1]-a[1])*u,iy=a[2]+(b[2]-a[2])*u,ia=img?img.width/img.height:1.8,sx=(ix-.5)*Math.max(1,ia/asp)+.5,sy=(iy-.5)*Math.max(1,asp/ia)+.5;
+  return[(sx*2-1)*asp,1-sy*2,a[3]+(b[3]-a[3])*u]}
+ function draw(now){const T=(now-t0)/1000,ts=now/1000;
+  const age=opt.age!=null?opt.age:(window.WLGIage!=null?window.WLGIage:moonAge(Date.now())),F=lostAt(age),Wd=Math.min(F,.45/HALF);
+  const on_=sm((T-1.2)/.6);let bp=autoBeam(T);if(ptr&&ts-ptrT<3.5&&T>12.6)bp=[ptr[0],ptr[1],.42];
+  const LR=(bp[2]||.42)*(W<600?1.45:1)*(1+.0*0);trail.unshift([bp[0],bp[1],on_]);const VAC=sm((T-11)/3);if(trail.length>40)trail.length=40;
+  const tr=new Float32Array(30);
+  // 손전등을 부드럽게 따라가게(급한 이동도 짧게 쓸고 지나감), 지나간 자리는 시간 기준으로 은은하게만 남김
+  const dt=Math.min(.1,Math.max(0,T-(SM.t||T)));SM.t=T;if(SM.x==null){SM.x=bp[0];SM.y=bp[1]}const kk=1-Math.exp(-dt*(T>12.6?14:7.5));SM.x+=(bp[0]-SM.x)*kk;SM.y+=(bp[1]-SM.y)*kk;
+  HI.unshift([T,SM.x,SM.y]);while(HI.length>2&&T-HI[HI.length-1][0]>.7)HI.pop();
+  const at=tt=>{for(let j=0;j<HI.length-1;j++){if(HI[j+1][0]<=tt){const a=HI[j+1],b=HI[j],u=(tt-a[0])/Math.max(1e-4,b[0]-a[0]);return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}}const z=HI[HI.length-1];return[z[1],z[2]]};
+  tr[0]=SM.x;tr[1]=SM.y;tr[2]=on_;for(let i=1;i<10;i++){const q=at(T-i*.06);tr[i*3]=q[0];tr[i*3+1]=q[1];tr[i*3+2]=on_*.42*(1-i/10)}
+  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(BP);gl.bindBuffer(gl.ARRAY_BUFFER,qb);const la=gl.getAttribLocation(BP,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+  gl.uniform2f(U(BP,'uR'),cv.width,cv.height);gl.uniform1f(U(BP,'uT'),T);gl.uniform1f(U(BP,'uV'),VAC);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(la);
+  gl.useProgram(TP);gl.bindBuffer(gl.ARRAY_BUFFER,buf);const s=36;
+  [['P',2,0],['CO',3,8],['R',4,20]].forEach(([n,c,off])=>{const l=gl.getAttribLocation(TP,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,s,off)});
+  gl.uniform1f(U(TP,'uT'),T);gl.uniform1f(U(TP,'uAsp'),asp);gl.uniform1f(U(TP,'uD'),3.2);gl.uniform1f(U(TP,'uSz'),sz);
+  gl.uniform1f(U(TP,'uF'),F);gl.uniform1f(U(TP,'uW'),Wd);gl.uniform1f(U(TP,'uFT'),opt.age!=null||window.WLGIage!=null?sm((T-12.5)/2):sm((T-13)/14));
+  gl.uniform1f(U(TP,'uAm'),.22+.33*sm((T-.2)/1.));gl.uniform1f(U(TP,'uLR'),Math.max(LR,(W<600?1.45:1)*.42+VAC*3.5));gl.uniform1f(U(TP,'uVac'),VAC);gl.uniform1f(U(TP,'uPK'),T>12.6&&ptr&&ts-ptrT<3.5?1:sm((T-11.5)/2.2)*(1-sm((T-15.2)/3))*1.3);gl.uniform3fv(U(TP,'uTr'),tr);
+  gl.uniform1f(U(TP,'uG'),opt.atlasGrid||10);gl.uniform1f(U(TP,'uUse'),atl?1:0);gl.uniform1i(U(TP,'uAt'),0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.POINTS,0,N);
+  const lw=document.querySelector('.lwatch'),d=window.WLGIage==null&&lw&&lw.dataset.day?+lw.dataset.day:Math.floor(age)+1;hud.children[1].textContent='Ganghwa lunar day '+d+' · '+phaseEn(age);
+  hud.children[2].textContent=F>=1?'Only traces remain':Math.round((1-F)*100)+'% of tiles remain';}
+ function sm(t){t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+ function loop(now){if(!on)return;if(!document.hidden)draw(now);raf=requestAnimationFrame(loop)}
+ const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+ const ready=Promise.all([load(opt.img),opt.atlas?load(opt.atlas).catch(()=>null):null]).then(([a,b])=>{img=a;if(b){atl=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atl);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,b);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(x=>gl.texParameteri(gl.TEXTURE_2D,x,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(x=>gl.texParameteri(gl.TEXTURE_2D,x,gl.CLAMP_TO_EDGE))}});
+ function show(v){if(v===on)return;on=v;[cv,hud].forEach(x=>x.style.opacity=v?1:0);
+  if(v)ready.then(()=>{if(!on)return;size();build();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)});else setTimeout(()=>{if(!on)cancelAnimationFrame(raf)},900)}
+ addEventListener('resize',()=>{if(on&&img){size();build()}});
+ return{show};};
 })();
-</script><script>(function(){var box=document.getElementById('hslides'),cr=document.getElementById('hcredit');if(!box)return;
+
+</script>
+<script>
+/* 강화 음력 문페이즈 시계: 금빛 베젤 · 자개 다이얼 · 달 창(두 달이 그려진 원판이 삭망월마다 반 바퀴) · 한국 시간 시침·분침 */
+window.WLGIwatch=function(box){const NS='http://www.w3.org/2000/svg',SYN=29.530589;
+ const w=document.createElement('div');w.className='lwatch';w.setAttribute('role','img');
+ const gems=Array.from({length:36},(_,i)=>{const a=i/36*Math.PI*2;return`<circle cx="${(100+86*Math.cos(a)).toFixed(1)}" cy="${(100+86*Math.sin(a)).toFixed(1)}" r="5.2" fill="url(#gm)" stroke="#a8803a" stroke-width=".8"/>`}).join('');
+ const ticks=Array.from({length:60},(_,i)=>{const a=i/60*Math.PI*2,r1=i%5?70:66;return`<line x1="${(100+r1*Math.sin(a)).toFixed(1)}" y1="${(100-r1*Math.cos(a)).toFixed(1)}" x2="${(100+72*Math.sin(a)).toFixed(1)}" y2="${(100-72*Math.cos(a)).toFixed(1)}" stroke="#2a3466" stroke-width="${i%5?.6:1.4}"/>`}).join('');
+ const stars=[[-20,-18,3],[14,-26,2.2],[30,-6,1.6],[-34,4,1.8],[2,-34,1.4],[24,24,2],[-18,26,1.6],[-4,10,1.2]];
+ const st=(o)=>stars.map(([x,y,r])=>`<path transform="translate(${x+o[0]} ${y+o[1]}) scale(${r/3})" d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#f4e2a8"/>`).join('');
+ w.innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+ <radialGradient id="mop" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbf7f1"/><stop offset=".45" stop-color="#e9e3ee"/><stop offset=".75" stop-color="#f3ece2"/><stop offset="1" stop-color="#d9d2dc"/></radialGradient>
+ <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".5" stop-color="#b98a3e"/><stop offset="1" stop-color="#f1cf86"/></linearGradient>
+ <radialGradient id="gm" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e8e6ee"/><stop offset="1" stop-color="#9ea0b0"/></radialGradient>
+ <radialGradient id="hj" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f7ecd2"/><stop offset=".8" stop-color="#ead8b0"/><stop offset="1" stop-color="#d7bd86"/></radialGradient><clipPath id="mc"><circle r="17"/></clipPath><radialGradient id="mn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".7" stop-color="#ecd28e"/><stop offset="1" stop-color="#c9a256"/></radialGradient>
+ <clipPath id="ap"><path d="M54 112 A46 46 0 0 1 146 112 A23 23 0 0 0 100 112 A23 23 0 0 0 54 112Z"/></clipPath>
+ <filter id="sh"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+ <circle cx="100" cy="100" r="99" fill="url(#gd)"/><circle cx="100" cy="100" r="93" fill="#3a2a14" opacity=".35"/>${gems}
+ <circle cx="100" cy="100" r="78" fill="url(#gd)"/><circle cx="100" cy="100" r="75" fill="url(#mop)"/>
+ <path d="M40 70 Q70 52 100 66 T160 62" stroke="#fff" stroke-width="10" opacity=".25" fill="none" filter="url(#sh)"/>
+ ${ticks}
+ <g transform="translate(0 -30)"><g clip-path="url(#ap)"><rect x="50" y="60" width="100" height="60" fill="#18225a"/>
+  <g id="mdisc" transform="rotate(0 100 118)"><circle cx="100" cy="118" r="56" fill="#18225a"/>${st([100,118-34])}${st([100,118+34])}
+   <g transform="translate(100 84)"><circle r="17" fill="url(#mn)"/><g clip-path="url(#mc)"><circle r="17" fill="url(#hj)"/><g transform="translate(-17 -17) scale(.34)"><path d="M0 98 Q40 92 100 96 L100 100 L0 100Z" fill="#d8c59c"/><path d="M12 100 C20 72 10 52 25 24 L33 27 C21 52 31 72 25 100Z" fill="#cfa780" stroke="#8c6747" stroke-width=".8"/><circle cx="20" cy="88" r=".9" fill="#a9825e"/><circle cx="18" cy="74" r=".9" fill="#a9825e"/><circle cx="17" cy="60" r=".9" fill="#a9825e"/><circle cx="22" cy="46" r=".9" fill="#a9825e"/><circle cx="27" cy="34" r=".9" fill="#a9825e"/><circle cx="21" cy="80" r=".9" fill="#a9825e"/><circle cx="19" cy="52" r=".9" fill="#a9825e"/><ellipse cx="10" cy="30" rx="16" ry="8" transform="rotate(-15 10 30)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="26" cy="16" rx="20" ry="9" transform="rotate(-8 26 16)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="50" cy="12" rx="20" ry="8" transform="rotate(6 50 12)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="70" cy="22" rx="17" ry="7" transform="rotate(14 70 22)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="40" cy="26" rx="13" ry="6" transform="rotate(4 40 26)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><path d="M6 30 l-4 3" stroke="#6f6326" stroke-width=".6"/><path d="M14 26 l-3 -4" stroke="#6f6326" stroke-width=".6"/><path d="M30 12 l2 -4" stroke="#6f6326" stroke-width=".6"/><path d="M48 9 l3 -4" stroke="#6f6326" stroke-width=".6"/><path d="M66 19 l5 -3" stroke="#6f6326" stroke-width=".6"/><path d="M76 24 l5 2" stroke="#6f6326" stroke-width=".6"/><path d="M40 24 l1 4" stroke="#6f6326" stroke-width=".6"/><path d="M22 20 l-2 4" stroke="#6f6326" stroke-width=".6"/><circle cx="44" cy="30" r="6" fill="#fffaf0" opacity=".7"/><g transform="translate(46 0) scale(1 1)"><ellipse cx="0" cy="80" rx="6.5" ry="12" fill="#93705a"/><ellipse cx="2.6" cy="80" rx="2.6" ry="9" fill="#f2eadb"/><ellipse cx="-1" cy="93" rx="5" ry="2" fill="#f2eadb"/><circle cx="2.5" cy="63" r="5" fill="#93705a"/><circle cx="5" cy="64" r="2.6" fill="#f2eadb"/><circle cx="4" cy="62" r="1" fill="#1d1a17"/><ellipse cx="-2" cy="54" rx="1.8" ry="6" transform="rotate(-18 -2 54)" fill="#93705a"/><ellipse cx="-2" cy="54" rx=".9" ry="4.4" transform="rotate(-18 -2 54)" fill="#e0773d"/><ellipse cx="2" cy="53" rx="1.8" ry="6" transform="rotate(10 2 53)" fill="#93705a"/><path d="M3 72 L9 70" stroke="#f2eadb" stroke-width="2.2" stroke-linecap="round"/></g><rect x="59.5" y="50" width="3" height="20" rx="1.5" fill="#df7a3c" transform="rotate(4 61 60)"/><rect x="73" y="40" width="3.2" height="20" rx="1.6" fill="#df7a3c" transform="rotate(-38 74.6 50)"/><path d="M55 67 h16 l-3 11 h-10Z" fill="#2d5590"/><ellipse cx="63" cy="67" rx="8" ry="1.6" fill="#1d3866"/><rect x="57" y="78" width="12" height="3" rx="1.2" fill="#c9513a"/><rect x="58" y="81" width="10" height="1.6" fill="#ecdcb5"/><path d="M58 82.6 h10 l4 12 h-18Z" fill="#2d5590"/><g transform="translate(84 0) scale(-1 1)"><ellipse cx="0" cy="80" rx="6.5" ry="12" fill="#93705a"/><ellipse cx="2.6" cy="80" rx="2.6" ry="9" fill="#f2eadb"/><ellipse cx="-1" cy="93" rx="5" ry="2" fill="#f2eadb"/><circle cx="2.5" cy="63" r="5" fill="#93705a"/><circle cx="5" cy="64" r="2.6" fill="#f2eadb"/><circle cx="4" cy="62" r="1" fill="#1d1a17"/><ellipse cx="-2" cy="54" rx="1.8" ry="6" transform="rotate(-18 -2 54)" fill="#93705a"/><ellipse cx="-2" cy="54" rx=".9" ry="4.4" transform="rotate(-18 -2 54)" fill="#e0773d"/><ellipse cx="2" cy="53" rx="1.8" ry="6" transform="rotate(10 2 53)" fill="#93705a"/><path d="M3 72 L9 70" stroke="#f2eadb" stroke-width="2.2" stroke-linecap="round"/></g></g></g><circle r="17" fill="none" stroke="#c9a256" stroke-width=".8"/></g>
+   <g transform="translate(100 152) rotate(180)"><circle r="17" fill="url(#mn)"/><g clip-path="url(#mc)"><circle r="17" fill="url(#hj)"/><g transform="translate(-17 -17) scale(.34)"><path d="M0 98 Q40 92 100 96 L100 100 L0 100Z" fill="#d8c59c"/><path d="M12 100 C20 72 10 52 25 24 L33 27 C21 52 31 72 25 100Z" fill="#cfa780" stroke="#8c6747" stroke-width=".8"/><circle cx="20" cy="88" r=".9" fill="#a9825e"/><circle cx="18" cy="74" r=".9" fill="#a9825e"/><circle cx="17" cy="60" r=".9" fill="#a9825e"/><circle cx="22" cy="46" r=".9" fill="#a9825e"/><circle cx="27" cy="34" r=".9" fill="#a9825e"/><circle cx="21" cy="80" r=".9" fill="#a9825e"/><circle cx="19" cy="52" r=".9" fill="#a9825e"/><ellipse cx="10" cy="30" rx="16" ry="8" transform="rotate(-15 10 30)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="26" cy="16" rx="20" ry="9" transform="rotate(-8 26 16)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="50" cy="12" rx="20" ry="8" transform="rotate(6 50 12)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="70" cy="22" rx="17" ry="7" transform="rotate(14 70 22)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><ellipse cx="40" cy="26" rx="13" ry="6" transform="rotate(4 40 26)" fill="#b8a352" stroke="#8f7c34" stroke-width=".8"/><path d="M6 30 l-4 3" stroke="#6f6326" stroke-width=".6"/><path d="M14 26 l-3 -4" stroke="#6f6326" stroke-width=".6"/><path d="M30 12 l2 -4" stroke="#6f6326" stroke-width=".6"/><path d="M48 9 l3 -4" stroke="#6f6326" stroke-width=".6"/><path d="M66 19 l5 -3" stroke="#6f6326" stroke-width=".6"/><path d="M76 24 l5 2" stroke="#6f6326" stroke-width=".6"/><path d="M40 24 l1 4" stroke="#6f6326" stroke-width=".6"/><path d="M22 20 l-2 4" stroke="#6f6326" stroke-width=".6"/><circle cx="44" cy="30" r="6" fill="#fffaf0" opacity=".7"/><g transform="translate(46 0) scale(1 1)"><ellipse cx="0" cy="80" rx="6.5" ry="12" fill="#93705a"/><ellipse cx="2.6" cy="80" rx="2.6" ry="9" fill="#f2eadb"/><ellipse cx="-1" cy="93" rx="5" ry="2" fill="#f2eadb"/><circle cx="2.5" cy="63" r="5" fill="#93705a"/><circle cx="5" cy="64" r="2.6" fill="#f2eadb"/><circle cx="4" cy="62" r="1" fill="#1d1a17"/><ellipse cx="-2" cy="54" rx="1.8" ry="6" transform="rotate(-18 -2 54)" fill="#93705a"/><ellipse cx="-2" cy="54" rx=".9" ry="4.4" transform="rotate(-18 -2 54)" fill="#e0773d"/><ellipse cx="2" cy="53" rx="1.8" ry="6" transform="rotate(10 2 53)" fill="#93705a"/><path d="M3 72 L9 70" stroke="#f2eadb" stroke-width="2.2" stroke-linecap="round"/></g><rect x="59.5" y="50" width="3" height="20" rx="1.5" fill="#df7a3c" transform="rotate(4 61 60)"/><rect x="73" y="40" width="3.2" height="20" rx="1.6" fill="#df7a3c" transform="rotate(-38 74.6 50)"/><path d="M55 67 h16 l-3 11 h-10Z" fill="#2d5590"/><ellipse cx="63" cy="67" rx="8" ry="1.6" fill="#1d3866"/><rect x="57" y="78" width="12" height="3" rx="1.2" fill="#c9513a"/><rect x="58" y="81" width="10" height="1.6" fill="#ecdcb5"/><path d="M58 82.6 h10 l4 12 h-18Z" fill="#2d5590"/><g transform="translate(84 0) scale(-1 1)"><ellipse cx="0" cy="80" rx="6.5" ry="12" fill="#93705a"/><ellipse cx="2.6" cy="80" rx="2.6" ry="9" fill="#f2eadb"/><ellipse cx="-1" cy="93" rx="5" ry="2" fill="#f2eadb"/><circle cx="2.5" cy="63" r="5" fill="#93705a"/><circle cx="5" cy="64" r="2.6" fill="#f2eadb"/><circle cx="4" cy="62" r="1" fill="#1d1a17"/><ellipse cx="-2" cy="54" rx="1.8" ry="6" transform="rotate(-18 -2 54)" fill="#93705a"/><ellipse cx="-2" cy="54" rx=".9" ry="4.4" transform="rotate(-18 -2 54)" fill="#e0773d"/><ellipse cx="2" cy="53" rx="1.8" ry="6" transform="rotate(10 2 53)" fill="#93705a"/><path d="M3 72 L9 70" stroke="#f2eadb" stroke-width="2.2" stroke-linecap="round"/></g></g></g><circle r="17" fill="none" stroke="#c9a256" stroke-width=".8"/></g></g></g>
+ <path d="M54 112 A46 46 0 0 1 146 112 A23 23 0 0 0 100 112 A23 23 0 0 0 54 112Z" fill="none" stroke="url(#gd)" stroke-width="2.4"/></g>
+ <text x="100" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" letter-spacing="2" fill="#2a3466">WLGI</text>
+ <text x="100" y="139" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#2a3466">Ganghwa</text>
+ <text id="ld" x="100" y="156" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#2a3466"></text>
+ <rect x="140" y="93" width="17" height="14" rx="1.5" fill="#fff" stroke="url(#gd)" stroke-width="1.6"/><text id="dw" x="148.5" y="103.6" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="bold" fill="#2a3466"></text>
+ <g id="hh"><path d="M100 104 L97.6 100 L100 58 L102.4 100Z" fill="url(#gd)" stroke="#8d6a2c" stroke-width=".6"/></g>
+ <g id="mm"><path d="M100 106 L98.4 100 L100 36 L101.6 100Z" fill="url(#gd)" stroke="#8d6a2c" stroke-width=".6"/></g>
+ <g id="sc"><path d="M100 116 L100 30" stroke="#2a3466" stroke-width=".9" stroke-linecap="round"/><circle cx="100" cy="112" r="2" fill="#2a3466"/></g>
+ <circle cx="100" cy="100" r="4" fill="url(#gd)" stroke="#8d6a2c" stroke-width=".6"/><circle cx="100" cy="100" r="1.3" fill="#5a4318"/></svg>`;
+ box.appendChild(w);
+ const disc=w.querySelector('#mdisc'),hh=w.querySelector('#hh'),mm=w.querySelector('#mm'),sc=w.querySelector('#sc'),ld=w.querySelector('#ld'),dw=w.querySelector('#dw');
+ // 강화(KST) 음력: dangi 달력 지원 확인, 안 되면 chinese(같은 동아시아 음력), 둘 다 안 되면 평균 삭망월로 근사
+ let fmt=null;for(const c of['dangi','chinese']){try{const f=new Intl.DateTimeFormat('en-u-ca-'+c,{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'});if(f.resolvedOptions().calendar===c){fmt=f;break}}catch(e){}}
+ const sol=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'});
+ function lunar(d){if(!fmt)return null;try{const p=fmt.formatToParts(d);return{m:+p.find(x=>x.type==='month').value.replace(/\D/g,''),d:+p.find(x=>x.type==='day').value}}catch(e){return null}}
+ function tick(){const now=Date.now(),k=new Date(now+9*3600e3),L=lunar(new Date(now)),
+   real=L?(L.d-1)+(k.getUTCHours()*60+k.getUTCMinutes())/1440:((now-Date.UTC(2000,0,6,18,14))/864e5%SYN+SYN)%SYN,
+   age=window.WLGIage!=null?window.WLGIage:real;
+  // 원판엔 달이 둘(180° 간격, 달마다 계수나무 아래 방아 찧는 토끼): 삭망월마다 180° 돌아 삭엔 양쪽 언덕 뒤에 숨고 보름에 창 한가운데
+  disc.setAttribute('transform',`rotate(${(age/SYN*180-90).toFixed(2)} 100 118)`);
+  // 바늘은 언제나 지금 한국 시각(KST): 시·분·초
+  const h=k.getUTCHours()%12,m=k.getUTCMinutes(),s=k.getUTCSeconds()+k.getUTCMilliseconds()/1000;
+  hh.setAttribute('transform',`rotate(${(h+m/60+s/3600)*30} 100 100)`);mm.setAttribute('transform',`rotate(${(m+s/60)*6} 100 100)`);sc.setAttribute('transform',`rotate(${Math.floor(s)*6} 100 100)`);
+  // 날짜는 미리보기 슬라이더와 상관없이 항상 오늘: 음력(月日) + 양력 날짜창
+  const day=L?L.d:Math.floor(real)+1,sp=sol.formatToParts(new Date(now)),sm_=+sp.find(x=>x.type==='month').value,sd=+sp.find(x=>x.type==='day').value;
+  ld.textContent=L?`陰 ${L.m}月 ${L.d}日`:`陰 ${day}日`;dw.textContent=sd;
+  w.setAttribute('aria-label',`강화 음력 ${L?L.m+'월 ':''}${day}일, 양력 ${sm_}월 ${sd}일, 한국 시각 ${k.getUTCHours()}시 ${m}분 문페이즈 시계`);w.dataset.day=day;}
+ tick();setInterval(tick,250);return{tick,lunarDay:()=>+w.dataset.day};};
+
+</script>
+<script>(function(){var box=document.getElementById('hslides'),cr=document.getElementById('hcredit');if(!box)return;
 var all=[].slice.call(box.children),m=new Date(Date.now()+9*3600e3).getUTCMonth()+1;
 var sp=all.filter(function(x){return x.dataset.sp}),wait=function(x){var b=(x.dataset.best||'').split(',').filter(Boolean).map(Number),k=0;if(!b.length)return 99;while(k<12&&b.indexOf(((m-1+k)%12)+1)<0)k++;return k;};
 sp.map(function(x,i){return{x:x,i:i,w:wait(x)}}).sort(function(a,b){return a.w-b.w||a.i-b.i}).forEach(function(o){if(o.w===0)o.x.dataset.credit='지금 탐조 적기 · '+o.x.dataset.credit;box.insertBefore(o.x,all[all.length-1].dataset.sp?null:all[all.length-1]);});
@@ -328,9 +356,11 @@ L.forEach(function(x){if(rm)x.dataset.src=x.dataset.still;});
 var hsrc=(L.filter(function(x){return x.dataset.src.indexOf('/img/hero.jpg')===0})[0]||{dataset:{}}).dataset.src,crn=L.filter(function(x){return x.dataset.src.indexOf('/img/hero-2.jpg')===0})[0];
 var artEl=L.filter(function(x){return x.dataset.art})[0],ART=null;
 var rv=false;try{var td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);rv=localStorage.getItem('wlgiArtDay')===td;if(!rv)localStorage.setItem('wlgiArtDay',td);}catch(e){}
+/* 왼쪽 위 강화 음력 문페이즈 시계(한국 시각·오늘 날짜) */
+if(artEl&&window.WLGIwatch){try{WLGIwatch(box)}catch(e){}}
 /* 그날(한국 시간) 처음 온 방문자만 3D 작품, 같은 날 다시 오면 기러기 고정 사진 */
 if(artEl&&!rv){var okgl=false;try{okgl=!!document.createElement('canvas').getContext('webgl')}catch(e){}
- if(!rm&&okgl&&window.WLGIart&&crn)ART=WLGIart(box,artEl.dataset.src,crn.dataset.src,{geese:true,invA:true,pop:true,atlas:'/img/mosaic-atlas.jpg?v=a1',end:function(){show(L.indexOf(crn))}});
+ if(!rm&&okgl&&window.WLGIrelic&&crn)ART=WLGIrelic(box,{img:artEl.dataset.src,atlas:'/img/mosaic-atlas.jpg?v=a1',atlasAvg:WLGI_ATLAS.avg,atlasGrid:WLGI_ATLAS.grid});
  if(!ART){artEl.remove();L.splice(L.indexOf(artEl),1);L[0].classList.add('on');L[0].src=L[0].dataset.src;}}
 var keep=ART?[artEl,crn]:(rv&&artEl)?[artEl]:[crn||L[0]];if(rv&&artEl){artEl.dataset.credit='Greater White-fronted Goose · Anser albifrons';}L.slice().forEach(function(x){if(keep.indexOf(x)<0){x.remove();L.splice(L.indexOf(x),1)}});if(!ART){L[0].classList.add('on');L[0].src=L[0].dataset.src;}else{crn.src=crn.dataset.src;crn.dataset.loaded='1';}
 function show(n){var x=L[n];if(!x.getAttribute('src')||x.dataset.loaded!=='1'){x.src=x.dataset.src;x.dataset.loaded='1';}else if(x.dataset.src.slice(-4)==='.svg'){x.src=x.dataset.src+'?r='+Date.now();}
