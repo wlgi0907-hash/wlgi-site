@@ -64,6 +64,7 @@
 #flowmap .bar{width:132px;height:7px;border-radius:4px;margin-bottom:4px}
 #flowmap .bar.wind{background:linear-gradient(90deg,#1a2a6b,#1d4fa0,#2583b4,#2fb49a,#44d47a,#7ee85c,#c6f25a,#f6f7a0)}
 #flowmap .bar.cur{background:linear-gradient(90deg,#06221d,#0a4c3b,#0e7e5f,#13ac77,#2ad28d,#78f2b8)}
+#flowmap .bar.cur.schema{background:linear-gradient(90deg,#081622,#08282f,#0a4e42,#108062,#1eb880,#60e8b0,#c8fade)}
 #flowmap .ticks{display:flex;justify-content:space-between;font-size:9.5px;color:var(--fm-dim)}
 
 #flowmap .timebar{display:flex;align-items:center;gap:12px;padding:10px 18px 8px}

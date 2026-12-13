@@ -58,13 +58,14 @@ host.innerHTML = `
         바람·해류 — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
         (기상 예보 · 해양 모델, CC BY 4.0) ·
         강화 남단 조류 — 외포리 조위 기반 <b style="color:#9fb0bf">추정</b> ·
+        동아시아 해류 — 주요 해류 겨울철 평균 <b style="color:#9fb0bf">모식도</b> ·
         해안선 — GSHHG · 이동경로 — 문헌 기록 서식지를 잇는 <b style="color:#9fb0bf">모식도</b>
       </div>
     </div>
     <div class="fm-note">
       <b>강화 남단</b>은 염하·석모수로까지 보이는 고해상도, <b>한반도·일본</b>은 동해·황해 전체,
       <b>동아시아</b>는 저어새 월동지(대만·홍콩·하이난·베트남)와 도요·물떼새 이동경로까지 들어갑니다.
-      바람과 해류는 실제 관측·모델 값이고, 강화 남단의 「조류」만 외포리 물때로 계산한 추정입니다.
+      바람과 한반도·일본의 해류는 실제 관측·모델 값이고, 강화 남단의 「조류」는 외포리 물때로 계산한 추정, 동아시아의 해류는 쿠로시오·쓰시마 난류 같은 주요 해류의 겨울철 평균 흐름을 그린 모식도입니다.
       이동경로는 문헌에 기록된 서식지를 이은 모식도이며 실제 추적 경로가 아닙니다.
     </div>
   </div>`;
@@ -145,8 +146,8 @@ const SCALES = {
          coast:'near', grid:'kj',  spots:SPOTS_KJ,   cur:'sea',  coastW:0.9,
          curNote:'해류 — Open-Meteo 해양 모델' },
   ea:  { label:'동아시아',    clon:122.0,  clat:30.0,  lonSpan:46.0, latSpan:46.0, ratio:'1/1',
-         coast:'far',  grid:'ea',  spots:SPOTS_EA,   cur:'sea',  coastW:0.7,
-         curNote:'해류 — Open-Meteo 해양 모델', routes:true }
+         coast:'far',  grid:'ea',  spots:SPOTS_EA,   cur:'schema', coastW:0.7,
+         curNote:'해류 — 주요 해류 겨울철 평균 <b>모식도</b>', routes:true }
 };
 
 const DIR16 = ["북","북북동","북동","동북동","동","동남동","남동","남남동",
@@ -274,9 +275,87 @@ function oceanCurrent(lon, lat, ti){
   return [u, v, Math.hypot(u,v), (Math.atan2(u,v)*180/Math.PI+360)%360, null];
 }
 
+/* ===================== 동아시아 주요 해류 (기후 평균 모식도) =====================
+   동아시아 보기는 Open-Meteo 해양 격자(8° 간격)로는 쿠로시오처럼 폭 100km 남짓한
+   해류가 뭉개져 네모 얼룩과 엉뚱한 소용돌이로 보였다. 그래서 이 보기에서만
+   해양학 교과서·해양조사원 자료에 실린 주요 해류의 겨울철 평균 경로를 선으로 두고,
+   선에서 멀어질수록 약해지는 흐름장으로 바꿔 그린다. v=평균 세기(kn), w=폭(°). */
+const SEA_CURRENTS = [
+  {n:'쿠로시오', big:1, v:2.4, w:0.75, lab:[133.2,31.4], p:[[123.6,13.2],[122.9,16],[122.6,18.6],[122.1,20.6],[121.9,22.4],[122.1,24.1],[123,25.2],[124.8,26.3],[126.8,27.5],[128.6,28.7],[129.8,29.9],[130.9,30.9],[132.4,32.1],[134,32.8],[135.8,33.2],[137.6,33.7],[139.2,34.2],[140.4,35.1],[141.8,35.8]]},
+  {n:'쿠로시오 확장류', v:1.5, w:1.1, lab:[148.5,37.4], p:[[141.8,35.8],[143.5,36],[145.5,35.6],[147.5,35.9],[149.5,36.6],[152,36.4],[156,36.2]]},
+  {n:'북적도 해류', v:0.7, w:2.4, lab:[143,15.4], p:[[162,13.5],[155,13.6],[148,13.8],[141,13.8],[134,13.6],[129,13.4],[125.4,13.0]]},
+  {n:'민다나오 해류', v:1.2, w:0.7, lab:[128.6,8.6], p:[[125.8,13],[126.7,10.8],[126.9,8.6],[126.6,6.6],[126,5]]},
+  {n:'쓰시마 난류', big:1, v:0.8, w:0.55, lab:[134.6,36.4], p:[[127.6,30.2],[127.8,31.8],[128.6,33.3],[129.5,34.3],[130.6,35.3],[132.2,36.1],[134.2,36.8],[136.3,37.6],[138.2,38.8],[139.3,40.2],[139.8,41.3],[141.2,41.6],[142.5,41.4]]},
+  {n:'동한 난류', v:0.6, w:0.4, lab:[131.9,37.1], p:[[129.6,35.4],[129.75,36.4],[129.85,37.3],[130.3,37.9],[131.3,38.1],[132.6,38.0],[134.2,38.3]]},
+  {n:'리만 한류', big:1, v:0.35, w:0.45, lab:[134.5,44.0], p:[[140.2,48.5],[138.9,46.6],[137.3,45.0],[135.4,43.6],[133.4,42.7],[131.6,42.3],[130.4,41.4],[129.9,40.4],[129.0,39.4],[128.8,38.6]]},
+  {n:'오야시오', v:0.7, w:0.8, lab:[146.6,41.6], p:[[152,46.5],[149,45],[146.6,43.3],[145,42.2],[143.5,41.3],[142.4,40.1],[142.1,38.8]]},
+  {n:'황해 난류', v:0.3, w:0.6, lab:[123.3,35.2], p:[[125.6,31.6],[124.8,32.9],[124.2,34.2],[123.9,35.6],[123.8,36.8],[123.3,38.0]]},
+  {n:'중국 연안류', v:0.5, w:0.5, lab:[121.5,29.1], p:[[121.9,38.3],[122.6,37.0],[121.7,36.1],[121,35.1],[121.3,33.6],[122.2,32.1],[122.6,30.6],[122.2,29.2],[121.3,27.8],[120.4,26.6],[119.5,25.3],[118.3,24.1],[117,23.2],[115.5,22.4],[113.6,21.6],[111.8,20.9],[111.3,19.2],[110.6,17.6]]},
+  {n:'한국 서해 연안류', v:0.25, w:0.35, lab:null, p:[[125.9,37.4],[125.7,36.3],[125.8,35.2],[125.6,34.2],[126.2,33.6]]},
+  {n:'남중국해 서안 경계류', v:0.9, w:0.6, lab:[112.4,12.2], p:[[110.6,17.6],[109.6,15.8],[109.6,13.6],[109.5,11.6],[108.6,10.4],[107.4,9.4],[106.3,8.2],[105.6,6.5]]},
+  {n:'루손 해협 유입', v:0.45, w:0.6, lab:null, p:[[121.6,20.4],[120.4,20.6],[119,21.0],[117.6,21.7],[116.4,22.2]]}
+];
+let SCHEMA = null;   // {lon0, lat0, step, nx, ny, u, v}
+function buildSchema(){
+  const lon0 = 92, lat0 = -8, step = 0.25, nx = 281, ny = 305;
+  const u = new Float32Array(nx*ny), v = new Float32Array(nx*ny);
+  for(const c of SEA_CURRENTS){
+    const P = c.p, segs = [];
+    for(let i=0;i<P.length-1;i++){
+      const k = Math.cos((P[i][1]+P[i+1][1])/2*Math.PI/180);
+      const ax=P[i][0]*k, ay=P[i][1], bx=P[i+1][0]*k, by=P[i+1][1];
+      const dx=bx-ax, dy=by-ay, L=Math.hypot(dx,dy);
+      segs.push({ax,ay,dx,dy,L,k,tx:dx/L,ty:dy/L});
+    }
+    const pad = c.w*3;
+    let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+    for(const q of P){ mnx=Math.min(mnx,q[0]); mxx=Math.max(mxx,q[0]); mny=Math.min(mny,q[1]); mxy=Math.max(mxy,q[1]); }
+    const i0=Math.max(0,Math.floor((mnx-pad*1.6-lon0)/step)), i1=Math.min(nx-1,Math.ceil((mxx+pad*1.6-lon0)/step));
+    const j0=Math.max(0,Math.floor((mny-pad-lat0)/step)),     j1=Math.min(ny-1,Math.ceil((mxy+pad-lat0)/step));
+    for(let j=j0;j<=j1;j++){
+      const lat = lat0 + j*step;
+      for(let i=i0;i<=i1;i++){
+        const lon = lon0 + i*step;
+        let best=1e9, bt=null, bs=0;
+        for(let s=0;s<segs.length;s++){
+          const g = segs[s], px = lon*g.k - g.ax, py = lat - g.ay;
+          let t = (px*g.dx + py*g.dy)/(g.L*g.L); t = Math.max(0, Math.min(1, t));
+          const d = Math.hypot(px - t*g.dx, py - t*g.dy);
+          if(d < best){ best = d; bt = g; bs = s + t; }
+        }
+        if(best > pad) continue;
+        // 끝머리는 부드럽게 줄이고, 꺾이는 곳은 이웃 구간 방향과 섞는다
+        const along = Math.min(bs, segs.length - bs);
+        const fade = Math.min(1, along/0.6);
+        const s = Math.min(segs.length-1, Math.floor(bs)), f = bs - s;
+        const nb = f > 0.5 ? segs[Math.min(segs.length-1, s+1)] : segs[Math.max(0, s-1)];
+        const m = Math.abs(f-0.5);
+        const tx = bt.tx*(0.5+m) + nb.tx*(0.5-m), ty = bt.ty*(0.5+m) + nb.ty*(0.5-m);
+        const tl = Math.hypot(tx,ty) || 1;
+        const sp = c.v * Math.exp(-(best/c.w)*(best/c.w)) * fade;
+        u[j*nx+i] += sp*tx/tl; v[j*nx+i] += sp*ty/tl;
+      }
+    }
+  }
+  SCHEMA = {lon0, lat0, step, nx, ny, u, v};
+}
+function schemaCurrent(lon, lat){
+  if(!SCHEMA) buildSchema();
+  const g = SCHEMA;
+  let x = (lon-g.lon0)/g.step, y = (lat-g.lat0)/g.step;
+  if(x<0||y<0||x>=g.nx-1||y>=g.ny-1) return [0,0,0,0,null];
+  const i=Math.floor(x), j=Math.floor(y), fx=x-i, fy=y-j, q=j*g.nx+i;
+  const w00=(1-fx)*(1-fy), w10=fx*(1-fy), w01=(1-fx)*fy, w11=fx*fy;
+  const u = g.u[q]*w00 + g.u[q+1]*w10 + g.u[q+g.nx]*w01 + g.u[q+g.nx+1]*w11;
+  const v = g.v[q]*w00 + g.v[q+1]*w10 + g.v[q+g.nx]*w01 + g.v[q+g.nx+1]*w11;
+  const sp = Math.hypot(u,v);
+  return [u, v, sp, (Math.atan2(u,v)*180/Math.PI+360)%360, null];
+}
+
 function currentAt(lon, lat, ms){
-  return S().cur === 'tide' ? tidalCurrent(lon, lat, ms)
-                            : oceanCurrent(lon, lat, tIndex);
+  return S().cur === 'tide'   ? tidalCurrent(lon, lat, ms)
+       : S().cur === 'schema' ? schemaCurrent(lon, lat)
+                              : oceanCurrent(lon, lat, tIndex);
 }
 
 /* ===================== 지도 ===================== */
@@ -328,7 +407,7 @@ function buildField(){
   const ms = curMs();
   // 해류 보기: 자료 없는 칸(육지 쪽)을 둘레 바다 값으로 메워 검은 얼룩(먹물)이 생기지 않게
   let seaSp = null;
-  if(curOnly && S().cur !== 'tide'){
+  if(curOnly && S().cur === 'sea'){
     seaSp = new Float32Array(fw*fh);
     for(let j=0;j<fh;j++){
       const lat = LAT((j+0.5)/fh*H);
@@ -407,6 +486,14 @@ function drawBase(){
   ctxB.restore();
 
   drawGrid();
+
+  // 동아시아 해류 모식도: 바다에만 색을 두고 육지는 어둡게 눌러 해류 띠가 바다에서만 보이게
+  if(mode === 'cur' && S().cur === 'schema'){
+    ctxB.save();
+    tracePath(ctxB,1,1);
+    ctxB.fillStyle = 'rgba(9,14,22,.9)'; ctxB.fill('evenodd');
+    ctxB.restore();
+  }
 
   // 해안선은 채우지 않고 선만 (earth 방식)
   ctxB.save();
@@ -491,6 +578,22 @@ function drawOverlay(){
           sp.big?13:11, (r+4)*DPR);
   }
 
+  if(S().cur === 'schema' && (mode === 'cur' || mode === 'both')){
+    ctxO.save();
+    ctxO.textAlign = 'center';
+    const narrow = W/DPR < 560;   // 휴대폰: 큰 해류 이름만
+    for(const c of SEA_CURRENTS){
+      if(!c.lab || (narrow && !c.big)) continue;
+      const x = X(c.lab[0]), y = Y(c.lab[1]);
+      if(x<20||x>W-20||y<10||y>H-10) continue;
+      ctxO.font = `italic 500 ${10.5*DPR}px 'Noto Sans KR', sans-serif`;
+      ctxO.lineWidth = 3*DPR; ctxO.strokeStyle = 'rgba(4,16,20,.85)';
+      ctxO.strokeText(c.n, x, y);
+      ctxO.fillStyle = 'rgba(160,240,210,.95)'; ctxO.fillText(c.n, x, y);
+    }
+    ctxO.restore();
+  }
+
   if(S().routes){
     label('← 시베리아·알래스카', X(140), Y(52.5), 'rgba(243,171,30,.95)', 12, 0);
     label('동남아·호주 →', X(112), Y(9.5), 'rgba(243,171,30,.95)', 12, 0);
@@ -511,7 +614,7 @@ function seed(p){
 // 조류 입자는 유효 범위 안의 바다에만 뿌린다 (경도·위도 공간에서 뽑는다)
 function seedCur(p){
   const tide = S().cur === 'tide';
-  for(let i=0;i<60;i++){
+  for(let i=0;i<200;i++){
     let x, y, lon, lat;
     if(tide){
       const a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random())*COV_OUT*0.92;
@@ -522,7 +625,11 @@ function seedCur(p){
     }else{
       x = Math.random()*W; y = Math.random()*H;
       lon = LON(x); lat = LAT(y);
-      if(interp(sea(), lon, lat, tIndex, true) === null) continue;
+      if(S().cur === 'schema'){
+        // 해류가 센 곳에 입자를 더 많이: 세기에 비례해 받아들인다
+        const sp = schemaCurrent(lon, lat)[2];
+        if(sp < 0.06 || Math.random() > Math.min(1, 0.25 + sp/1.2)) continue;
+      }else if(interp(sea(), lon, lat, tIndex, true) === null) continue;
     }
     if(!isWater(x,y)) continue;
     p.x=x; p.y=y; p.age=Math.random()*TRAIL*3|0; p.pts=[x,y]; return true;
@@ -549,7 +656,10 @@ const CSTOPS = [[0,[6,36,31]],[0.9,[10,74,58]],[1.8,[14,122,92]],[2.7,[19,168,11
                 [3.6,[39,207,138]],[4.5,[111,240,180]]];
 const CSTOPS_SEA = [[0,[6,34,29]],[0.3,[10,76,59]],[0.6,[14,126,95]],[0.9,[19,172,119]],
                     [1.2,[42,210,141]],[1.6,[120,242,184]]];
-const curStops = () => S().cur==='tide' ? CSTOPS : CSTOPS_SEA;
+// 모식도(동아시아): 쿠로시오 2kn대까지 보이도록 폭을 넓히고, 거의 멈춘 바다는 바탕과 같은 짙은 남색
+const CSTOPS_SCHEMA = [[0,[8,22,34]],[0.15,[8,40,48]],[0.5,[10,78,66]],[1.0,[16,128,98]],
+                       [1.6,[30,184,128]],[2.2,[96,232,176]],[2.8,[200,250,222]]];
+const curStops = () => S().cur==='tide' ? CSTOPS : S().cur==='schema' ? CSTOPS_SCHEMA : CSTOPS_SEA;
 function rampRGB(stops, s){
   let i=0; while(i<stops.length-2 && s>stops[i+1][0]) i++;
   const a=stops[i], b=stops[i+1];
@@ -594,7 +704,7 @@ function step(ts){
   const ms = curMs();
   const scaleW = W * 0.000125 * (dt/16);
   // 조류(최대 3kn대)와 해류(0.1~1.5kn대)는 속도 폭이 달라 배율을 따로 둔다
-  const scaleC = W * (S().cur==='tide' ? 0.00035 : 0.0018) * (dt/16);
+  const scaleC = W * (S().cur==='tide' ? 0.00035 : S().cur==='schema' ? 0.0011 : 0.0018) * (dt/16);
   ctxF.lineCap='round'; ctxF.lineJoin='round';
 
   if(mode==='wind'||mode==='both'){
@@ -628,7 +738,7 @@ function step(ts){
       strokeTrail(p.pts, mode==='cur' ? 'rgba(255,255,255,1)' : 'rgba(190,255,228,1)',
                   lw, 0.55, 1);
       p.age++;
-      if(p.age>TRAIL_C*5 || sp<=0 || coverage(lo,la)<0.06 || !isWater(p.x,p.y)
+      if(p.age>TRAIL_C*5 || sp<=(S().cur==='schema' ? 0.04 : 0) || coverage(lo,la)<0.06 || !isWater(p.x,p.y)
          || p.x<0||p.x>W||p.y<0||p.y>H) seedCur(p);
     }
   }
@@ -654,6 +764,8 @@ function showCur(lon, lat){
   $('roCur').textContent = sp.toFixed(sp<1?2:1);
   $('roCurDir').innerHTML = (t && sp < 0.05)
     ? '<span>정조 · 물 흐름이 멈춘 때</span>'
+    : (S().cur==='schema' && sp < 0.05)
+    ? '<span style="color:var(--dim)">큰 해류 밖 · 흐름 약함</span>'
     : sp > 0
     ? arrowSVG(dir,'#27CF8A') +
       `<span>${dirName(dir)}쪽${t ? ' · ' + (t.rising?'창조':'낙조') : ''}</span>`
@@ -702,10 +814,11 @@ function syncLegend(){
   const cur = (mode==='cur');
   const tide = S().cur === 'tide';
   $('lgLab').textContent =
-    cur ? (tide ? '조류 세기 (kn, 추정)' : '해류 세기 (kn)') : '바람 세기 (m/s)';
-  $('lgBar').className = 'bar ' + (cur ? 'cur' : 'wind');
+    cur ? (tide ? '조류 세기 (kn, 추정)' : S().cur==='schema' ? '해류 평균 세기 (kn)' : '해류 세기 (kn)') : '바람 세기 (m/s)';
+  $('lgBar').className = 'bar ' + (cur ? (S().cur==='schema' ? 'cur schema' : 'cur') : 'wind');
   $('lgTicks').innerHTML = cur
     ? (tide ? '<span>0</span><span>1.5</span><span>3</span><span>4.5</span>'
+       : S().cur==='schema' ? '<span>0</span><span>1</span><span>2</span><span>3</span>'
             : '<span>0</span><span>0.5</span><span>1</span><span>1.5</span>')
     : '<span>0</span><span>8</span><span>16</span><span>24</span>';
 }
@@ -732,6 +845,8 @@ function setScale(name){
   stage.style.aspectRatio = SCALES[name].ratio || '';
   for(const [id,k] of [['sZoom','zoom'],['sKj','kj'],['sEa','ea']])
     $(id).setAttribute('aria-pressed', name===k);
+  // 보기마다 칸 비율이 달라(동아시아 1:1) 캔버스 크기를 다시 재야 지도가 위아래로 늘어나지 않는다
+  sizeCanvas(); fieldCv = null;
   computeView(); drawBase(); drawOverlay();
   setMode(mode);
   refreshReadout();
@@ -767,11 +882,14 @@ stage.addEventListener('pointermove', ev=>{
 stage.addEventListener('pointerleave', refreshReadout);
 
 /* ===================== 반응형 ===================== */
-function resize(){
+function sizeCanvas(){
   DPR = Math.min(2, window.devicePixelRatio||1);
   const r = stage.getBoundingClientRect();
   W = Math.round(r.width*DPR); H = Math.round(r.height*DPR);
   for(const c of [cvBase,cvFlow,cvOver]){ c.width=W; c.height=H; }
+}
+function resize(){
+  sizeCanvas();
   if(!ready) return;
   computeView(); drawBase(); drawOverlay(); initParticles();
   ctxF.clearRect(0,0,W,H);
@@ -807,7 +925,7 @@ async function refetch(){
       'wind_speed_10m','wind_direction_10m');
     if(t0) BASE_MS = Date.parse(t0+":00+09:00");
   }catch(e){}
-  if(f.sea) try{
+  if(f.sea && S().cur === 'sea') try{
     const [la,lo] = pairs(f.sea);
     await fill(f.sea,
       `https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}`+
