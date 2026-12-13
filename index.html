@@ -237,6 +237,7 @@ function moonAge(ms){const a=((ms-Date.UTC(2000,0,6,18,14))/864e5)%29.530589;ret
 function dropAt(a){a=((a%29.530589)+29.530589)%29.530589;const h=14.765,e=u=>u+Math.sin(2*Math.PI*u)/(2*Math.PI);return a<=h?e(a/h):1-e((a-h)/h)}
 // 사리(삭·망) 1, 조금(상현·하현) 0: 사리엔 조각이 빨리·무리 지어·굴러 떨어지고, 조금엔 한 조각씩 천천히 나풀거리며 떨어진다
 function tideAmp(a){return Math.abs(Math.cos(2*Math.PI*a/29.530589))}
+function moonNameEn(a){const d=Math.floor(a)+1;return d<=1||d>=30?'New moon':d<=6?'Waxing crescent':d<=10?'First quarter':d<=13?'Waxing gibbous':d<=16?'Full moon':d<=20?'Waning gibbous':d<=24?'Last quarter':'Waning crescent'}
 function moonName(a){const d=Math.floor(a)+1;return d<=1||d>=30?'삭':d<=6?'초승달':d<=10?'상현달':d<=13?'차오르는 달':d<=16?'보름달':d<=20?'기우는 달':d<=24?'하현달':'그믐달'}
 function timeline(T){T=T%LOOP;let M=0,C=0,F=1,sp=0,yr=2026,ct=7746;
  if(T<9){const u=sm((T-1.2)/7.6);yr=1990+u*36;ct=at(SP,yr);F=ct/7746;}
@@ -300,7 +301,7 @@ window.WLGIart=function(box,srcA,srcB,opt){opt=opt||{};let ended=false;
   const ag=DM.age!=null?DM.age:moonAge(Date.now()),tl=TT%LOOP,DRv=DM.age!=null?dropAt(ag):dropAt(ag-.25)+(dropAt(ag)-dropAt(ag-.25))*sm((tl-8)/4.5);
   if(sp||!opt.geese){hud.children[0].textContent=sp?'두루미 · 세계 개체수':'저어새 · 세계 개체수';hud.children[1].textContent=yr;hud.children[2].textContent=ct.toLocaleString('ko-KR')+'마리';
   hud.children[3].textContent=sp?'자료: ICF·국제두루미네트워크·IUCN·Lee(2025) 추정':'자료: 홍콩조류협회 국제 저어새 동시센서스';}
-  else{hud.children[0].textContent='쇠기러기 · 강화 들녘';hud.children[1].textContent='겨울 손님';hud.children[2].textContent='';const ld=Math.floor(ag)+1;const ta=tideAmp(ag);const ag2=(((ag%29.530589)+29.530589)%29.530589),life=ag2<=14.765?Math.floor(ag2/14.765*100):Math.floor((ag2-14.765)/14.765*100);hud.children[1].textContent=ag2<=14.765?('인생 '+life+'세'):('새 생명 '+life+'%');hud.children[2].textContent=ag2<=14.765?'해마다 약 '+Math.round(N/100).toLocaleString('ko-KR')+'조각이 날아오름':'날아간 조각이 돌아와 다시 붙는 중';hud.children[3].textContent='음력 '+ld+'일 '+moonName(ag)+(ta>.8?' · 사리':ta<.3?' · 조금':'')+' · 조각 '+Math.round(DRv*100)+'% 날아감';}
+  else{hud.children[0].textContent='Greater White-fronted Goose';hud.children[1].textContent='겨울 손님';hud.children[2].textContent='';const ld=Math.floor(ag)+1;const ta=tideAmp(ag);const ag2=(((ag%29.530589)+29.530589)%29.530589),life=ag2<=14.765?Math.floor(ag2/14.765*100):Math.floor((ag2-14.765)/14.765*100);hud.children[1].textContent=ag2<=14.765?('인생 '+life+'세'):('새 생명 '+life+'%');hud.children[2].textContent=ag2<=14.765?'해마다 약 '+Math.round(N/100).toLocaleString('ko-KR')+'조각이 날아오름':'날아간 조각이 돌아와 다시 붙는 중';hud.children[3].textContent='Lunar day '+ld+' · '+moonNameEn(ag)+(ta>.8?' · Spring tide':ta<.3?' · Neap tide':'')+' · '+Math.round(DRv*100)+'% of tiles '+(ag2<=14.765?'flown':'away');}
   buildTD();const hr=(T%LOOP)/LOOP*24,th=tideAt(hr),TH=Math.min(1,Math.max(0,(th-TDI.lo)/Math.max(1,TDI.hi-TDI.lo)));
   const hh=String(Math.floor(hr)).padStart(2,'0')+':'+String(Math.floor(hr%1*60)).padStart(2,'0');
   tide.innerHTML='강화 외포리 물때 · '+TDI.md+(TDI.ref?' (참고값)':'')+' · '+hh+'<b>'+Math.round(th)+' cm</b>'+(TH>.75?'만조 무렵':TH<.25?'간조 무렵':th>tideAt(hr-.1)?'밀물':'썰물');
@@ -331,7 +332,7 @@ var rv=false;try{var td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 if(artEl&&!rv){var okgl=false;try{okgl=!!document.createElement('canvas').getContext('webgl')}catch(e){}
  if(!rm&&okgl&&window.WLGIart&&crn)ART=WLGIart(box,artEl.dataset.src,crn.dataset.src,{geese:true,invA:true,pop:true,atlas:'/img/mosaic-atlas.jpg?v=a1',end:function(){show(L.indexOf(crn))}});
  if(!ART){artEl.remove();L.splice(L.indexOf(artEl),1);L[0].classList.add('on');L[0].src=L[0].dataset.src;}}
-var keep=ART?[artEl,crn]:(rv&&artEl)?[artEl]:[crn||L[0]];if(rv&&artEl){artEl.dataset.credit='쇠기러기 Anser albifrons · 강화';}L.slice().forEach(function(x){if(keep.indexOf(x)<0){x.remove();L.splice(L.indexOf(x),1)}});if(!ART){L[0].classList.add('on');L[0].src=L[0].dataset.src;}else{crn.src=crn.dataset.src;crn.dataset.loaded='1';}
+var keep=ART?[artEl,crn]:(rv&&artEl)?[artEl]:[crn||L[0]];if(rv&&artEl){artEl.dataset.credit='Greater White-fronted Goose · Anser albifrons';}L.slice().forEach(function(x){if(keep.indexOf(x)<0){x.remove();L.splice(L.indexOf(x),1)}});if(!ART){L[0].classList.add('on');L[0].src=L[0].dataset.src;}else{crn.src=crn.dataset.src;crn.dataset.loaded='1';}
 function show(n){var x=L[n];if(!x.getAttribute('src')||x.dataset.loaded!=='1'){x.src=x.dataset.src;x.dataset.loaded='1';}else if(x.dataset.src.slice(-4)==='.svg'){x.src=x.dataset.src+'?r='+Date.now();}
 L.forEach(function(y,k){y.classList.toggle('on',k===n)});cr.textContent=x.dataset.credit;if(ART)ART.show(!!x.dataset.art);var nx=L[(n+1)%L.length];if(!nx.getAttribute('src')){nx.src=nx.dataset.src;nx.dataset.loaded='1';}}
 L[0].dataset.loaded='1';cr.textContent=L[0].dataset.credit;
