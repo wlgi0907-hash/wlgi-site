@@ -1,0 +1,406 @@
+{
+ "date": "2026-12-14",
+ "commit": "aeadce6 12-13 15:13",
+ "pages": [
+  "404.html",
+  "archive/GpYL.html",
+  "archive/GpcP.html",
+  "archive/GpdY.html",
+  "archive/Gpdh.html",
+  "archive/Gpdn.html",
+  "archive/Gpdt.html",
+  "archive/Gpe6.html",
+  "archive/Gpe8.html",
+  "archive/Gplu.html",
+  "archive/Gq11.html",
+  "archive/HkET.html",
+  "archive/IGyK.html",
+  "archive/IGyN.html",
+  "archive/IHB6.html",
+  "archive/IHQa.html",
+  "archive/IHR3.html",
+  "archive/IHST.html",
+  "archive/IHSb.html",
+  "archive/JhN3.html",
+  "archive/JhN5.html",
+  "archive/KU4H.html",
+  "archive/LvJg.html",
+  "archive/LycB.html",
+  "archive/M8An.html",
+  "archive/MPXD.html",
+  "archive/MdNR.html",
+  "archive/PtTN.html",
+  "archive/index.html",
+  "en/index.html",
+  "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+  "index.html",
+  "index_1.html",
+  "member/index.html",
+  "privacy/index.html",
+  "program/index.html",
+  "record/index.html"
+ ],
+ "issues": [
+  {
+   "id": "private:404.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "404.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/GpYL.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/GpYL.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/GpcP.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/GpcP.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/GpdY.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/GpdY.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gpdh.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gpdh.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gpdn.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gpdn.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gpdt.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gpdt.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gpe6.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gpe6.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gpe8.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gpe8.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gplu.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gplu.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/Gq11.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/Gq11.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/HkET.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/HkET.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IGyK.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IGyK.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IGyN.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IGyN.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IHB6.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IHB6.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IHQa.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IHQa.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IHR3.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IHR3.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IHST.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IHST.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/IHSb.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/IHSb.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/JhN3.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/JhN3.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/JhN5.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/JhN5.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/KU4H.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/KU4H.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/LvJg.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/LvJg.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/LycB.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/LycB.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/M8An.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/M8An.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/MPXD.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/MPXD.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/MdNR.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/MdNR.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/PtTN.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/PtTN.html",
+   "new": true
+  },
+  {
+   "id": "private:archive/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "archive/index.html",
+   "new": true
+  },
+  {
+   "id": "private:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  },
+  {
+   "id": "private:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  },
+  {
+   "id": "missing:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:mapdata/map.css",
+   "level": "error",
+   "title": "없는 파일을 가리키는 링크·그림",
+   "detail": "<link> mapdata/map.css",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  },
+  {
+   "id": "missing:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:mapdata/map.js",
+   "level": "error",
+   "title": "없는 파일을 가리키는 링크·그림",
+   "detail": "<script> mapdata/map.js",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  },
+  {
+   "id": "private:index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "where": "index.html",
+   "new": true
+  },
+  {
+   "id": "private:index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "index.html",
+   "new": true
+  },
+  {
+   "id": "private:index_1.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu#now",
+   "where": "index_1.html",
+   "new": true
+  },
+  {
+   "id": "private:index_1.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "index_1.html",
+   "new": true
+  },
+  {
+   "id": "private:member/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "member/index.html",
+   "new": true
+  },
+  {
+   "id": "private:privacy/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "privacy/index.html",
+   "new": true
+  },
+  {
+   "id": "private:program/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "program/index.html",
+   "new": true
+  },
+  {
+   "id": "private:record/index.html:https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "level": "warn",
+   "title": "방문자가 열 수 없는 claude.ai 비공개 링크",
+   "detail": "https://claude.ai/artifact/Qf4CpnHunpFszaC1jAB4gu",
+   "where": "record/index.html",
+   "new": true
+  },
+  {
+   "id": "big:img/monitor-crane-clip-v2.mp4",
+   "level": "info",
+   "title": "3MB 넘는 파일(휴대폰에서 느림)",
+   "detail": "14.8MB",
+   "where": "img/monitor-crane-clip-v2.mp4",
+   "new": true
+  },
+  {
+   "id": "big:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/img/monitor-crane-clip-v2.mp4",
+   "level": "info",
+   "title": "3MB 넘는 파일(휴대폰에서 느림)",
+   "detail": "14.8MB",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/img/monitor-crane-clip-v2.mp4",
+   "new": true
+  },
+  {
+   "id": "http:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:404 /img/WLGI_올릴파일_1210_모니터링사진_재생버튼/mapdata/map.css",
+   "level": "error",
+   "title": "불러오지 못한 파일",
+   "detail": "404 /img/WLGI_올릴파일_1210_모니터링사진_재생버튼/mapdata/map.css",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  },
+  {
+   "id": "http:img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html:404 /img/WLGI_올릴파일_1210_모니터링사진_재생버튼/mapdata/map.js",
+   "level": "error",
+   "title": "불러오지 못한 파일",
+   "detail": "404 /img/WLGI_올릴파일_1210_모니터링사진_재생버튼/mapdata/map.js",
+   "where": "img/WLGI_올릴파일_1210_모니터링사진_재생버튼/index.html",
+   "new": true
+  }
+ ],
+ "resolved": []
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 매일 아침 7:30 맥미니 ~/RSI 갱신. 설치: cp kr.wlgi.rsi.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/kr.wlgi.rsi.plist -->
+<plist version="1.0"><dict>
+ <key>Label</key><string>kr.wlgi.rsi</string>
+ <key>ProgramArguments</key><array><string>/bin/bash</string><string>-lc</string><string>bash ~/RSI/rsi/rsi/mac/sync_rsi.sh</string></array>
+ <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+ <key>StandardErrorPath</key><string>/tmp/wlgi-rsi.err</string>
+</dict></plist>
