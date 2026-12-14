@@ -21,6 +21,7 @@ pip install -q playwright   # 브라우저는 /usr/bin/google-chrome 사용(다�
 - `방문` 탭 마지막 날짜 — 어제 날짜가 없으면 기록장 서버(Apps Script)가 안 돈 것.
 - `관찰기록` 탭 마지막 기록 날짜(개인정보는 보고에 쓰지 않음).
 - 프로젝트 예약 작업(list_triggers)의 last_run 상태.
+- GitHub Pages 배포: `gh api repos/wlgi0907-hash/wlgi-site/commits/main/check-runs` 의 build·deploy가 success인지.
 결과는 보고서 끝 「바깥 흐름」 절에 덧붙인다.
 
 ## 3. 스스로 개선
