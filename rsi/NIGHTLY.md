@@ -22,7 +22,8 @@ pip install -q playwright   # 브라우저는 /usr/bin/google-chrome 사용(다�
 - `관찰기록` 탭 마지막 기록 날짜(개인정보는 보고에 쓰지 않음).
 - 프로젝트 예약 작업(list_triggers)의 last_run 상태.
 - GitHub Pages 배포: `gh api repos/wlgi0907-hash/wlgi-site/commits/main/check-runs` 의 build·deploy가 success인지.
-결과는 보고서 끝 「바깥 흐름」 절에 덧붙인다.
+읽은 값을 feeds.json(형식은 check_feeds.py 맨 위 설명)에 담아 `python3 rsi/check_feeds.py feeds.json` → 판정해서 보고서 끝 「바깥 흐름」 절에 붙인다. (12-14부터 자동)
+- 날씨 루틴은 '전달 성공'이어도 시트가 안 바뀔 수 있다 → 예약 작업 상태보다 B2 updatedAt을 믿는다.
 
 ## 3. 스스로 개선
 - 오탐(문제가 아닌데 잡힘) → rules.json에 무시 규칙 추가.

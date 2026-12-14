@@ -1,0 +1,18 @@
+{
+ "now": "2026-12-14T21:50",
+ "weather_updatedAt": "2026-12-14T17:21",
+ "weather_source": "AccuWeather",
+ "news_snapshotAt": "2026-12-14T17:57",
+ "visit_last_date": "2026-12-13",
+ "visit_missing": [],
+ "record_last": "2026-11-28 7:31",
+ "deploy": {
+  "build": "success",
+  "deploy": "success"
+ },
+ "triggers": {
+  "WLGI 강화 남단 날씨 갱신": "SUCCEEDED",
+  "WLGI 공개 화면 스냅숏 갱신": "SUCCEEDED",
+  "WLGI 실시간 소식 갱신·알림": "SUCCEEDED"
+ }
+}

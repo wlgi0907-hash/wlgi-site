@@ -1,13 +1,54 @@
 {
   "_설명": "점검 규칙. 밤 점검이 오탐·새 문제 유형을 찾으면 이 파일을 고치고 CHANGELOG.md에 남긴다.",
   "site_host": "wlgi.co.kr",
-  "skip_dirs": [".git", "rsi", "node_modules"],
-  "ignore_link_patterns": ["^mailto:", "^tel:", "^javascript:", "^data:", "^#", "^sms:", "^blob:", "\\$\\{", "' *\\+", "\\+ *'"],
+  "skip_dirs": [
+    ".git",
+    "rsi",
+    "node_modules"
+  ],
+  "ignore_link_patterns": [
+    "^mailto:",
+    "^tel:",
+    "^javascript:",
+    "^data:",
+    "^#",
+    "^sms:",
+    "^blob:",
+    "\\$\\{",
+    "' *\\+",
+    "\\+ *'"
+  ],
   "big_file_mb": 3,
   "tide_warn_days": 45,
-  "private_link_patterns": ["claude\\.ai/artifact/", "claude\\.ai/public/artifacts/"],
+  "private_link_patterns": [
+    "claude\\.ai/artifact/",
+    "claude\\.ai/public/artifacts/"
+  ],
   "browser_wait_ms": 2500,
-  "browser_ignore_console": ["net::ERR_FAILED", "ERR_NAME_NOT_RESOLVED", "ERR_TUNNEL_CONNECTION_FAILED", "Failed to load resource", "ERR_BLOCKED_BY_CLIENT", "goatcounter"],
-  "screenshot_pages": ["index.html", "en/index.html", "program/index.html", "record/index.html"],
-  "viewports": {"pc": [1440, 900], "phone": [390, 844]}
+  "browser_ignore_console": [
+    "net::ERR_FAILED",
+    "ERR_NAME_NOT_RESOLVED",
+    "ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource",
+    "ERR_BLOCKED_BY_CLIENT",
+    "goatcounter"
+  ],
+  "screenshot_pages": [
+    "index.html",
+    "en/index.html",
+    "program/index.html",
+    "record/index.html"
+  ],
+  "viewports": {
+    "pc": [
+      1440,
+      900
+    ],
+    "phone": [
+      390,
+      844
+    ]
+  },
+  "weather_stale_h": 3,
+  "news_stale_h": 12
 }
