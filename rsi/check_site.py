@@ -233,14 +233,19 @@ def browser_checks(site, pages, rules, shotdir):
     return issues
 
 
-def update_state(issues, today):
+BROWSER_KINDS = {"js", "http", "load", "overflow", "shot", "browser"}
+
+
+def update_state(issues, today, no_browser=False):
     path = HERE / "issues.json"
     state = json.loads(path.read_text("utf-8")) if path.exists() else {}
     seen = set()
     for i in issues:
         s = state.get(i["id"])
         if s and s.get("status") != "resolved":
-            s.update(last_seen=str(today), count=s.get("count", 1) + 1, level=i["level"], detail=i["detail"])
+            if s.get("last_seen") != str(today):  # 같은 날 다시 돌려도 횟수는 하루 한 번만
+                s["count"] = s.get("count", 1) + 1
+            s.update(last_seen=str(today), level=i["level"], detail=i["detail"])
             i["new"] = False
         else:
             state[i["id"]] = dict(i, first_seen=str(today), last_seen=str(today), count=1, status="open",
@@ -249,7 +254,8 @@ def update_state(issues, today):
         seen.add(i["id"])
     resolved = []
     for k, s in state.items():
-        if k not in seen and s.get("status") == "open":
+        if k not in seen and s.get("status") == "open" and not k.startswith("feed:") \
+                and not (no_browser and k.split(":")[0] in BROWSER_KINDS):
             s.update(status="resolved", resolved_on=str(today))
             resolved.append(s)
     path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")
@@ -310,7 +316,7 @@ def main():
             issues.append(Issue("browser:fail", "warn", "브라우저 점검을 못 함", str(e)[:200]))
     # 같은 id 중복 제거
     issues = list({i["id"]: i for i in issues}.values())
-    resolved = update_state(issues, today)
+    resolved = update_state(issues, today, no_browser=not browser_ok)
     rep = HERE / "reports"
     rep.mkdir(exist_ok=True)
     md = report(today, commit, pages, issues, resolved, browser_ok)
