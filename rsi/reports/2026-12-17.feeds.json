@@ -1,0 +1,13 @@
+{
+ "now": "2026-12-17T21:52",
+ "weather_updatedAt": "2026-12-17T21:21",
+ "weather_source": "MET Norway 예보",
+ "news_snapshotAt": "2026-12-17T17:57",
+ "visit_last_date": "2026-12-16",
+ "visit_missing": [],
+ "record_last": "2026-11-28 7:31",
+ "deploy": {
+  "build": "success",
+  "deploy": "success"
+ }
+}
