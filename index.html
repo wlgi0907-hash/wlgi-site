@@ -729,8 +729,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ypulse{animation:yp 2s ease-in-out infinite}@keyframes yp{50%{opacity:.55}}
 /* 날씨 */
 .yicon svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
-.ywx2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
-.ywind{display:flex;gap:8px;align-items:center;font-size:12.5px;color:rgba(255,255,255,.8)}.ywind b{display:block;font-size:15px;color:#fff}.ywind small{font-size:11px;margin-left:2px}.ywind span{display:block}
+.ywx2{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.ywind{display:flex;gap:8px;align-items:center;font-size:12.5px;color:rgba(255,255,255,.8)}.ywind svg{flex:none}.ywind b{white-space:nowrap;display:block;font-size:15px;color:#fff}.ywind small{font-size:11px;margin-left:2px}.ywind span{display:block}
 .yspin{transform-origin:30px 30px;transition:transform 1s}
 .ysun{width:100%;height:auto}.ysun text{font-size:9.5px;fill:rgba(255,255,255,.8)}
 .yhours{display:grid;grid-auto-flow:column;grid-auto-columns:56px;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
@@ -889,7 +889,7 @@ const API="https://script.google.com/macros/s/AKfycbx7UMERjqoyA4Ld2-mVA_rRhPdHOS
     const hours = (WX.hourly || []).slice(0, compact ? 6 : 12);
     return `<div class="dcard wx"><span class="dlab">날씨 · ${esc(WX.place || "강화 남단(화도면)")}</span>
       <p class="dbig">${Math.round(n.t)}°<small>체감 ${Math.round(n.feels ?? n.t)}°</small></p>
-      <p class="dsub">${esc(n.cond || "")} · ${esc(WDIR(n.wdir))}풍 ${(+n.wms).toFixed(1)}m/s · 강수 ${n.pop ?? 0}%</p>
+      <p class="dsub">${esc(n.cond || "")} · ${esc(WDIR(n.wdir))}풍 ${(+n.wms).toFixed(1)}m/s · 강수 ${n.pop ?? 0}%${n.hum != null ? ` · 습도 ${Math.round(n.hum)}%` : ""}</p>
       ${warn.length ? `<div class="wwarn">${warn.map(w => `<span>${w}</span>`).join("")}</div>` : `<div class="wwarn ok"><span>탐조하기 무난한 날씨</span></div>`}
       ${hours.length ? `<div class="whours">${hours.map(x => `<div><span>${esc(x.h)}시</span><b>${Math.round(x.t)}°</b><small>${esc(x.wdir || "")} ${(+x.wms).toFixed(0)}</small><small>${x.pop ?? 0}%</small></div>`).join("")}</div>` : ""}
       <p class="dfoot">${esc(WX.source || "")} · ${esc((WX.updatedAt || "").replace("T", " ").slice(5, 16))} 갱신 · 매시간 ${link}</p></div>`;
@@ -906,8 +906,8 @@ const API="https://script.google.com/macros/s/AKfycbx7UMERjqoyA4Ld2-mVA_rRhPdHOS
       }).join("")}</ul></div>`;
   }
   // 날씨 앱(유리) 스타일 카드 — 상황판(dashTop) 전용. wlgi.co.kr과 같은 코드(yahoo_parts.js)
-function wIcon(c,sz){c=String(c||'');sz=sz||28;const s='width="'+sz+'" height="'+sz+'" viewBox="0 0 32 32" aria-hidden="true"';
- const sun='<circle cx="16" cy="16" r="6.5" fill="#ffd36b"/>'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="16" y1="3.5" x2="16" y2="7" stroke="#ffd36b" stroke-width="2.2" stroke-linecap="round" transform="rotate('+a+' 16 16)"/>').join('');
+function wIcon(c,sz,night){c=String(c||'');sz=sz||28;const s='width="'+sz+'" height="'+sz+'" viewBox="0 0 32 32" aria-hidden="true"';
+ const sun=night?'<path d="M20.5 5.2A11 11 0 1 0 27 20.6 9.2 9.2 0 0 1 20.5 5.2z" fill="#ffe3a0"/>':'<circle cx="16" cy="16" r="6.5" fill="#ffd36b"/>'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="16" y1="3.5" x2="16" y2="7" stroke="#ffd36b" stroke-width="2.2" stroke-linecap="round" transform="rotate('+a+' 16 16)"/>').join('');
  const cloud=(x,y,f)=>'<path d="M'+(x+6)+' '+(y+12)+'h13a5 5 0 0 0 0-10a7 7 0 0 0-13.4 1.6A4.4 4.4 0 0 0 '+(x+6)+' '+(y+12)+'z" fill="'+f+'"/>';
  if(/비|소나기/.test(c))return '<svg '+s+'>'+cloud(3,4,'#e6edf3')+'<g stroke="#8fd3ff" stroke-width="2" stroke-linecap="round"><line x1="11" y1="21" x2="9" y2="26"/><line x1="17" y1="21" x2="15" y2="26"/><line x1="23" y1="21" x2="21" y2="26"/></g></svg>';
  if(/눈/.test(c))return '<svg '+s+'>'+cloud(3,4,'#e6edf3')+'<g fill="#fff"><circle cx="11" cy="24" r="1.6"/><circle cx="17" cy="26" r="1.6"/><circle cx="23" cy="24" r="1.6"/></g></svg>';
@@ -932,10 +932,10 @@ function yWxCard(){
  const warn=[];if(n.wms>=8)warn.push('바람 강함');if(/안개|박무/.test(n.cond||''))warn.push('안개');if(n.pop>=60)warn.push('비 가능성 높음');
  const DIRS=['북','북북동','북동','동북동','동','동남동','남동','남남동','남','남남서','남서','서남서','서','서북서','북서','북북서'],deg=Math.max(0,DIRS.indexOf(n.wdir))*22.5;
  return '<div class="dcard yg wx"><span class="dlab"><span class="ldot"></span>날씨 · '+esc(WX.place||'강화 남단')+'</span>'
- +'<div class="ytop"><div class="yicon">'+wIcon(n.cond,64)+'</div><div class="ybig">'+Math.round(n.t)+'<small>°</small></div><div class="yside"><b>'+esc(n.cond||'')+'</b><span>체감 '+Math.round(n.feels??n.t)+'°</span><span>강수 '+(n.pop??0)+'%</span></div></div>'
+ +'<div class="ytop"><div class="yicon">'+wIcon(n.cond,64,k.h<sr||k.h>=ss)+'</div><div class="ybig">'+Math.round(n.t)+'<small>°</small></div><div class="yside"><b>'+esc(n.cond||'')+'</b><span>체감 '+Math.round(n.feels??n.t)+'°</span><span>강수 '+(n.pop??0)+'%</span>'+(n.hum!=null?'<span>습도 '+Math.round(n.hum)+'%</span>':'')+'</div></div>'
  +'<div class="ywx2"><div class="ywind"><svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.35)"/><text x="30" y="12" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.7)">N</text><g class="yspin" style="transform:rotate('+(deg+180)+'deg)"><path d="M30 10 L35 32 L30 28 L25 32Z" fill="#fff"/></g></svg><div><b>'+esc(n.wdir)+'풍 '+(+n.wms).toFixed(1)+'<small>m/s</small></b><span>'+(warn.length?warn.join(' · '):'탐조하기 무난한 날씨')+'</span></div></div>'
  +'<svg class="ysun" viewBox="0 0 160 76" aria-label="일출 일몰"><path d="M20 62 A60 52 0 0 1 140 62" fill="none" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/><line x1="10" x2="150" y1="62" y2="62" stroke="rgba(255,255,255,.3)"/>'+(k.h>sr&&k.h<ss?'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="7" fill="#ffd36b" class="ypulse"/>':'')+'<text x="20" y="74" text-anchor="middle">'+hfmt(sr)+'</text><text x="140" y="74" text-anchor="middle">'+hfmt(ss)+'</text></svg></div>'
- +'<div class="yhours">'+(WX.hourly||[]).slice(0,12).map(x=>'<div><span>'+esc(x.h)+'시</span>'+wIcon(x.cond,24)+'<b>'+Math.round(x.t)+'°</b><small>'+(x.pop??0)+'%</small></div>').join('')+'</div>'
+ +'<div class="yhours">'+(WX.hourly||[]).slice(0,12).map(x=>'<div><span>'+esc(x.h)+'시</span>'+wIcon(x.cond,24,+x.h+.5<sr||+x.h+.5>=ss)+'<b>'+Math.round(x.t)+'°</b><small>'+(x.pop??0)+'%</small></div>').join('')+'</div>'
  +'<p class="dfoot">'+esc(WX.source||'')+' · '+esc((WX.updatedAt||'').slice(11,16))+' 갱신 · 매시간</p></div>';}
 
   function stripCard(T) {
@@ -952,8 +952,8 @@ function yWxCard(){
     return `<div class="dcard strip"><span class="dlab">오늘 관찰 적기 · 외포리 물때 기준 · 제철 무리부터</span><svg viewBox="0 0 700 128" role="img" aria-label="오늘 세 무리의 관찰 적기와 현재 시각">${s}</svg></div>`;
   }
 
-function wIcon(c,sz){c=String(c||'');sz=sz||28;const s='width="'+sz+'" height="'+sz+'" viewBox="0 0 32 32" aria-hidden="true"';
- const sun='<circle cx="16" cy="16" r="6.5" fill="#ffd36b"/>'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="16" y1="3.5" x2="16" y2="7" stroke="#ffd36b" stroke-width="2.2" stroke-linecap="round" transform="rotate('+a+' 16 16)"/>').join('');
+function wIcon(c,sz,night){c=String(c||'');sz=sz||28;const s='width="'+sz+'" height="'+sz+'" viewBox="0 0 32 32" aria-hidden="true"';
+ const sun=night?'<path d="M20.5 5.2A11 11 0 1 0 27 20.6 9.2 9.2 0 0 1 20.5 5.2z" fill="#ffe3a0"/>':'<circle cx="16" cy="16" r="6.5" fill="#ffd36b"/>'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="16" y1="3.5" x2="16" y2="7" stroke="#ffd36b" stroke-width="2.2" stroke-linecap="round" transform="rotate('+a+' 16 16)"/>').join('');
  const cloud=(x,y,f)=>'<path d="M'+(x+6)+' '+(y+12)+'h13a5 5 0 0 0 0-10a7 7 0 0 0-13.4 1.6A4.4 4.4 0 0 0 '+(x+6)+' '+(y+12)+'z" fill="'+f+'"/>';
  if(/비|소나기/.test(c))return '<svg '+s+'>'+cloud(3,4,'#e6edf3')+'<g stroke="#8fd3ff" stroke-width="2" stroke-linecap="round"><line x1="11" y1="21" x2="9" y2="26"/><line x1="17" y1="21" x2="15" y2="26"/><line x1="23" y1="21" x2="21" y2="26"/></g></svg>';
  if(/눈/.test(c))return '<svg '+s+'>'+cloud(3,4,'#e6edf3')+'<g fill="#fff"><circle cx="11" cy="24" r="1.6"/><circle cx="17" cy="26" r="1.6"/><circle cx="23" cy="24" r="1.6"/></g></svg>';
@@ -978,19 +978,19 @@ function wxCard(){
  const warn=[];if(n.wms>=8)warn.push('바람 강함');if(/안개|박무/.test(n.cond||''))warn.push('안개');if(n.pop>=60)warn.push('비 가능성 높음');
  const DIRS=['북','북북동','북동','동북동','동','동남동','남동','남남동','남','남남서','남서','서남서','서','서북서','북서','북북서'],deg=Math.max(0,DIRS.indexOf(n.wdir))*22.5;
  return '<div class="dcard yg wx"><span class="dlab"><span class="ldot"></span>날씨 · '+esc(WX.place||'강화 남단')+'</span>'
- +'<div class="ytop"><div class="yicon">'+wIcon(n.cond,64)+'</div><div class="ybig">'+Math.round(n.t)+'<small>°</small></div><div class="yside"><b>'+esc(n.cond||'')+'</b><span>체감 '+Math.round(n.feels??n.t)+'°</span><span>강수 '+(n.pop??0)+'%</span></div></div>'
+ +'<div class="ytop"><div class="yicon">'+wIcon(n.cond,64,k.h<sr||k.h>=ss)+'</div><div class="ybig">'+Math.round(n.t)+'<small>°</small></div><div class="yside"><b>'+esc(n.cond||'')+'</b><span>체감 '+Math.round(n.feels??n.t)+'°</span><span>강수 '+(n.pop??0)+'%</span>'+(n.hum!=null?'<span>습도 '+Math.round(n.hum)+'%</span>':'')+'</div></div>'
  +'<div class="ywx2"><div class="ywind"><svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.35)"/><text x="30" y="12" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.7)">N</text><g class="yspin" style="transform:rotate('+(deg+180)+'deg)"><path d="M30 10 L35 32 L30 28 L25 32Z" fill="#fff"/></g></svg><div><b>'+esc(n.wdir)+'풍 '+(+n.wms).toFixed(1)+'<small>m/s</small></b><span>'+(warn.length?warn.join(' · '):'탐조하기 무난한 날씨')+'</span></div></div>'
  +'<svg class="ysun" viewBox="0 0 160 76" aria-label="일출 일몰"><path d="M20 62 A60 52 0 0 1 140 62" fill="none" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/><line x1="10" x2="150" y1="62" y2="62" stroke="rgba(255,255,255,.3)"/>'+(k.h>sr&&k.h<ss?'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="7" fill="#ffd36b" class="ypulse"/>':'')+'<text x="20" y="74" text-anchor="middle">'+hfmt(sr)+'</text><text x="140" y="74" text-anchor="middle">'+hfmt(ss)+'</text></svg></div>'
- +'<div class="yhours">'+(WX.hourly||[]).slice(0,12).map(x=>'<div><span>'+esc(x.h)+'시</span>'+wIcon(x.cond,24)+'<b>'+Math.round(x.t)+'°</b><small>'+(x.pop??0)+'%</small></div>').join('')+'</div>'
+ +'<div class="yhours">'+(WX.hourly||[]).slice(0,12).map(x=>'<div><span>'+esc(x.h)+'시</span>'+wIcon(x.cond,24,+x.h+.5<sr||+x.h+.5>=ss)+'<b>'+Math.round(x.t)+'°</b><small>'+(x.pop??0)+'%</small></div>').join('')+'</div>'
  +'<p class="dfoot">'+esc(WX.source||'')+' · '+esc((WX.updatedAt||'').slice(11,16))+' 갱신 · 매시간</p></div>';}
 
 const WD16=['북','북북동','북동','동북동','동','동남동','남동','남남동','남','남남서','남서','서남서','서','서북서','북서','북북서'];
 const wdir=d=>WD16[Math.round(((d%360)+360)%360/22.5)%16];
 const WC=c=>c===0?'맑음':c<=2?'구름 조금':c===3?'흐림':c<=48?'안개':c<=57?'이슬비':c<=67?'비':c<=77?'눈':c<=82?'소나기':c<=86?'눈 소나기':'뇌우';
 function openMeteo(){
- fetch('https://api.open-meteo.com/v1/forecast?latitude=37.59&longitude=126.43&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,visibility&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=2')
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=37.59&longitude=126.43&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,visibility&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=2')
  .then(r=>r.json()).then(j=>{const c=j.current,H=j.hourly,now=c.time.slice(0,13);let i=H.time.findIndex(t=>t.slice(0,13)>now);if(i<0)i=0;
-  WX={place:'강화 남단(화도면)',source:'Open-Meteo 예보',updatedAt:c.time,now:{t:c.temperature_2m,feels:c.apparent_temperature,cond:WC(c.weather_code),wdir:wdir(c.wind_direction_10m),wms:c.wind_speed_10m,pop:c.precipitation_probability??0,vis:c.visibility!=null?c.visibility/1000:null},
+  WX={place:'강화 남단(화도면)',source:'Open-Meteo 예보',updatedAt:c.time,now:{t:c.temperature_2m,feels:c.apparent_temperature,cond:WC(c.weather_code),wdir:wdir(c.wind_direction_10m),wms:c.wind_speed_10m,pop:c.precipitation_probability??0,hum:c.relative_humidity_2m,vis:c.visibility!=null?c.visibility/1000:null},
    hourly:H.time.slice(i,i+12).map((t,k)=>({h:t.slice(11,13),t:H.temperature_2m[i+k],wdir:wdir(H.wind_direction_10m[i+k]),wms:H.wind_speed_10m[i+k],pop:H.precipitation_probability[i+k]}))};draw();})
  .catch(()=>{if(!WX)WX='off';draw();});}
 function loadFeed(){
