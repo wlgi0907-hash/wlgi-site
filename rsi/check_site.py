@@ -209,6 +209,8 @@ def browser_checks(site, pages, rules, shotdir):
             for r in sorted(set(bad)):
                 issues.append(Issue(f"http:{page_rel}:{r}", "error", "불러오지 못한 파일", r, page_rel))
             ctx.close()
+        # 날씨·소식 카드: Apps Script 응답을 흉내 내어 실제로 그려지는지 본다(이 환경은 script.google.com에 못 나감)
+        issues += feed_card_check(b, base, rules)
         # 화면 사진: PC·휴대폰
         shotdir.mkdir(parents=True, exist_ok=True)
         for name, (w, h) in rules["viewports"].items():
@@ -233,7 +235,58 @@ def browser_checks(site, pages, rules, shotdir):
     return issues
 
 
-BROWSER_KINDS = {"js", "http", "load", "overflow", "shot", "browser"}
+BROWSER_KINDS = {"card", "js", "http", "load", "overflow", "shot", "browser"}
+
+
+def mock_feed():
+    """rsi/mock_feed.json(밤 점검이 시트 공개!B2·B3로 갱신)을 읽어 날씨 시각을 지금으로 맞춘다."""
+    p = HERE / "mock_feed.json"
+    j = json.loads(p.read_text("utf-8")) if p.exists() else {}
+    w = j.get("weather") or {"place": "강화 남단(화도면)", "source": "시험", "now": {"t": 1, "feels": -2, "cond": "맑음",
+                                "wdir": "북서", "wms": 5, "pop": 0, "hum": 60}, "hourly": [{"h": "22", "t": 0, "cond": "맑음", "wdir": "북서", "wms": 5, "pop": 0}]}
+    w["updatedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%dT%H:%M")
+    return {"weather": w, "news": j.get("news") or {"items": []}}
+
+
+CARD_INFO = []
+
+
+def feed_card_check(b, base, rules):
+    issues = []
+    body = json.dumps(mock_feed(), ensure_ascii=False)
+    for name, (w, h) in rules["viewports"].items():
+        ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=(name == "phone"))
+        pg = ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+        def route(r):
+            u = r.request.url
+            if u.startswith(base):
+                return r.continue_()
+            if "script.google.com" in u and "feed=1" in u:
+                return r.fulfill(status=200, content_type="application/json", body=body)
+            return r.abort()
+        pg.route("**/*", route)
+        try:
+            pg.goto(base, wait_until="load", timeout=30000)
+            pg.wait_for_timeout(rules["browser_wait_ms"])
+            info = pg.evaluate("""()=>{const t=document.getElementById('dashTide');const wx=t&&t.querySelector('.wx');
+              const r=wx?wx.getBoundingClientRect():null;
+              return {wx:!!wx, text:wx?wx.innerText.slice(0,200):'', w:r?r.width:0, over:wx?wx.scrollWidth-wx.clientWidth:0,
+                      news:document.querySelectorAll('.dnews li').length}}""")
+            CARD_INFO.append(f"{name}: 날씨 카드 {'있음' if info['wx'] else '없음'}, 넘침 {info['over']}px, 소식 {info['news']}줄")
+            if not info["wx"]:
+                issues.append(Issue(f"card:wx:{name}", "error", f"{name} 화면에서 날씨 카드가 안 그려짐", "", "index.html"))
+            elif info["over"] > 4:
+                issues.append(Issue(f"card:wxover:{name}", "warn", f"{name} 화면에서 날씨 카드 내용이 넘침 ({info['over']}px)", "", "index.html"))
+            if mock_feed()["news"]["items"] and info["news"] == 0:
+                issues.append(Issue(f"card:news:{name}", "error", f"{name} 화면에서 최신 소식 목록이 안 그려짐", "", "index.html"))
+            for e in errs:
+                issues.append(Issue(f"card:js:{name}:{e[:60]}", "warn", "날씨·소식 카드 그릴 때 브라우저 오류", e, "index.html"))
+        except Exception as e:
+            issues.append(Issue(f"card:load:{name}", "info", "날씨·소식 카드 점검 실패", str(e)[:150], "index.html"))
+        ctx.close()
+    return issues
 
 
 def update_state(issues, today, no_browser=False):
@@ -268,7 +321,10 @@ def report(today, commit, pages, issues, resolved, browser_ok):
     new = [i for i in issues if i.get("new")]
     out = [f"# WLGI 홈페이지 밤 점검 {today}", "",
            f"- 점검한 판: main `{commit}` · 페이지 {len(pages)}개 · 브라우저 점검 {'함' if browser_ok else '못 함'}",
-           f"- 결과: 오류 {cnt['error']} · 주의 {cnt['warn']} · 참고 {cnt['info']} · 새로 생김 {len(new)} · 해결됨 {len(resolved)}", ""]
+           f"- 결과: 오류 {cnt['error']} · 주의 {cnt['warn']} · 참고 {cnt['info']} · 새로 생김 {len(new)} · 해결됨 {len(resolved)}"]
+    if CARD_INFO:
+        out += ["- 날씨·소식 카드(시험 자료로 그려 봄): " + " / ".join(CARD_INFO)]
+    out += [""]
     for lv in LV:
         items = [i for i in issues if i["level"] == lv]
         if not items or lv == "info" and len(items) > 30:
